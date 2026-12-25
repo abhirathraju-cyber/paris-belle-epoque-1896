@@ -2,7 +2,7 @@
 
 ## You know the history
 
-You don't need to code. Open the [Historical correction form](../../issues/new?template=historical-correction.yml) and tell us:
+You don't need to code, but GitHub asks for a free account. Open the [Historical correction form](../../issues/new?template=historical-correction.yml) and tell us:
 
 1. where it is (a street, a building, or a picture of the screen),
 2. what the game shows,

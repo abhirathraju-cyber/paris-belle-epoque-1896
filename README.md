@@ -20,7 +20,7 @@ This is a game built on sources. It is not a scholarly reconstruction, and it ce
 
 [docs/SOURCES.md](docs/SOURCES.md) lists the claims with their sources, each marked certain, likely or inferred. [docs/DATA.md](docs/DATA.md) explains the map and its doubts.
 
-**If you know better, please tell us.** Use the [Historical correction form](../../issues/new?template=historical-correction.yml). You don't need to know anything about code.
+**If you know better, please tell us.** Use the [Historical correction form](../../issues/new?template=historical-correction.yml). You don't need to know anything about code, only a free GitHub account.
 
 ## Run it on your computer
 
