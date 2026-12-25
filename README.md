@@ -59,7 +59,7 @@ The hope is a public archive of playable cities of the past, corrected by the pe
 
 ## Thanks
 
-To the makers of the open data, scans, sounds, textures and pictures in [docs/CREDITS.md](docs/CREDITS.md). To the browser game [Ride a bike through New York](https://bikenyc.netlify.app/), which gave the idea of a city to cycle through in the browser. We played it and timed how its bicycle speeds up and brakes, and ours feels similar for that reason. No code, model, texture, sound or text comes from it.
+To the makers of the open data, scans, sounds, textures and pictures in [docs/CREDITS.md](docs/CREDITS.md). To Anmol Tukrel's [Ride a bike through New York](https://bikearoundnyc.com), which gave the idea of a city to cycle through in the browser. We played it and timed how its bicycle speeds up and brakes, and ours feels similar for that reason. No code, model, texture, sound or text comes from it.
 
 ## Licence
 
