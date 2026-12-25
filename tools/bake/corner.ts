@@ -1,0 +1,39 @@
+/** src/world/city.json and artifacts/corner-plan.png: every house, kerb and tree of the ride and of what is seen from it (src/world/loop.ts). npx tsx tools/bake/corner.ts */
+import { straight } from './kerbs.ts';
+import { readFileSync, writeFileSync } from 'node:fs'; import { area, inRing, lineDist, bbox, centroid, dist, lerp, segDist, type P } from './geo.ts'; import { buildings, ground, streets, water, waterDist } from './model.ts'; import { cellAt, contour, GARDEN, HOUSE, kerbField, PAVE, ROAD, S, WATER, X0, YARD, Z0 } from './surfaces.ts';
+import { ORIGIN_ALT, ORIGIN_E, ORIGIN_N, wgsToLocal } from '../../src/world/origin.ts'; import { BASIN_NORTH, COLUMN, GARDENS, VAULT_HOLES } from './history.ts'; import { ribbon } from './geo.ts'; import { Plan } from './draw.ts';
+import { detailed, inRect, RECT, SQ, unsq, type XZ } from '../../src/world/loop.ts';
+const R = 260, r2 = (v: number) => Math.round(v * 100) / 100, q = (p: P) => [r2(p[0]), r2(p[1])], near = (l: P[]) => l.some(p => inRect(p as XZ, 5)); void segDist;
+const list = buildings.filter(b => detailed(b.rings[0] as XZ[]));
+/** raised pavements as closed rings: the edge of the ground counts as road, so that every ring closes */
+const I0 = Math.round((RECT.x0 - X0) / S), J0 = Math.round((RECT.z0 - Z0) / S), I1 = Math.round((RECT.x1 - X0) / S), J1 = Math.round((RECT.z1 - Z0) / S);
+/** ways under the two big pavilions of the Place des Vosges: road goes through the house */
+const UNDER: P[][] = [[[-287.5, -180], [-278, -214.5]], [[-245.5, -331], [-239.5, -356]]], through = (p: P) => Math.max(...UNDER.map(l => 2.3 - lineDist(p, l)));
+/** Place des Vosges, laid out by hand: a narrow pavement before the arcades, the road, the garden with its kerb */
+const place = (p: P): number | null => { const [u, v] = unsq(p as XZ); if (u < 0 || v < 0 || u > SQ.w || v > SQ.h) return null; const side = v < SQ.end ? Math.min(u, SQ.w - u) : Math.min(Math.hypot(u, v - SQ.end), Math.hypot(SQ.w - u, v - SQ.end)), d = Math.min(v, SQ.h - v, side), g = SQ.garden, a = Math.max(g - u, u - SQ.w + g, g - v, v - SQ.h + g), cu = Math.min(u, SQ.w - u) - g, cv = Math.min(v, SQ.h - v) - g; return Math.min(d - SQ.pave, Math.max(a, (SQ.cut - cu - cv) / Math.SQRT2)); };
+const at = (i: number, j: number): P => [X0 + (i + .5) * S, Z0 + (j + .5) * S], field = (i: number, j: number) => i <= I0 + 1 || j <= J0 + 1 || i >= I1 - 1 || j >= J1 - 1 ? .5 : Math.max(place(at(i, j)) ?? kerbField(i, j), through(at(i, j)));
+const rings = contour(I0, J0, I1, J1, field, at, .15).map(l => l.slice(0, -1)).filter(l => l.length > 2 && Math.abs(area(l)) > 20 && !l.every(p => Math.hypot(...p) < 20)).filter((l, _i, all) => !all.some(q => q !== l && Math.abs(area(q)) > Math.abs(area(l)) && inRing(l[0], q))).map(l => straight(l as [number, number][]));
+const SP: Record<string, string> = { Platanus: 'plane', Aesculus: 'chestnut', Tilia: 'lime', Ulmus: 'elm', Robinia: 'robinia', Ailanthus: 'ailanthus', Paulownia: 'paulownia', Celtis: 'hackberry', Styphnolobium: 'sophora', Sophora: 'sophora', Acer: 'maple' };
+const trees = (JSON.parse(readFileSync('data/raw/trees.json', 'utf8')) as any[]).map(t => ({ p: wgsToLocal(t.geo_point_2d.lon, t.geo_point_2d.lat) as P, g: t.genre as string, k: t.domanialite as string, a: t.adresse as string })).filter(t => inRect(t.p as XZ) && t.k === 'Alignement' && [ROAD, PAVE, GARDEN].includes(cellAt(t.p) as 0) && waterDist(t.p).d > 1 && !(Math.hypot(...t.p) < 135 && cellAt(t.p) === ROAD)).map(t => ({ p: q(t.p), y: r2(ground(t.p)), species: SP[t.g] ?? 'plane', today: t.g, conf: /BOURDON|RICHARD|BEAUMARCHAIS|HENRI|BASTILLE/i.test(t.a) ? .5 : .3 }));
+const alt: number[][] = []; for (let z = -R; z <= R; z += 20) alt.push(Array.from({ length: 2 * R / 20 + 1 }, (_, i) => r2(ground([-R + i * 20, z]))));
+const out = {
+  about: 'Square and streets round the July Column, 26 May 1896. Metres; [x, z], +x east, -z north; origin the column; y from the street beside it. Made by tools/bake/corner.ts; sources and doubts in docs/DATA.md',
+  origin: { l93: [ORIGIN_E, ORIGIN_N], altitude: ORIGIN_ALT }, rect: RECT,
+  buildings: list.map(b => ({ id: b.id, y: r2(b.y), eave: r2(b.eave), ridge: r2(b.ridge), storeys: b.storeys, period: b.period, year: b.year, roof: b.roof, status: b.status, conf: b.conf, note: b.note || undefined, area: Math.round(b.rings.reduce((s, r, i) => s + (i ? -1 : 1) * Math.abs(area(r)), 0)), rings: b.rings.map(r => r.map(q)), fronts: b.fronts.map(f => ({ edge: f.i, a: q(f.a), b: q(f.b), n: [Math.round(f.n[0] * 1e4) / 1e4, Math.round(f.n[1] * 1e4) / 1e4], len: r2(f.len), street: f.street })) })),
+  streets: streets.filter(s => near(s.line)).map(s => ({ name: s.name, width: r2(s.w), line: s.line.map(q) })),
+  rings: rings.map(l => l.map(q)), water: water.filter(w => near(w.rings[0])).map(w => ({ kind: w.kind, y: r2(w.y), rings: w.rings.map(r => r.map(q)) })), gardens: GARDENS.map(g => ({ name: g.name, ring: (g.ring ?? ribbon(g.line!, g.w!)).map(q) })).filter(g => near(g.ring as P[])), column: { railing: COLUMN.r }, vaultOpenings: VAULT_HOLES,
+  trees, ground: { x0: -R, z0: -R, step: 20, rows: alt },
+};
+writeFileSync('src/world/city.json', JSON.stringify(out).replace(/("(?:buildings|streets|rings|water|gardens|trees|ground)":)/g, '\n$1').replace(/\{"id":/g, '\n{"id":'));
+const COL: Record<string, string> = { kept1: '#d9a08c', kept2: '#e8c79a', kept3: '#efe3ae', replaced: '#a9bfe6', restored: '#a5d6a0', lowered: '#d5b0e0' };
+for (const [file, under] of [['corner-plan.png', null], ['corner-plan-1906.jpg', 'ign1906'], ['corner-plan-1901.jpg', 'em1901'], ['corner-plan-1950.jpg', 'ortho50']] as const) {
+  const k = under ? 3 : 4, p = new Plan([RECT.x0, RECT.z0, RECT.x1, RECT.z1], k); if (under) p.map(under); const o = under ? 'fill-opacity=".25"' : '';
+  for (const g of out.gardens) p.poly([g.ring as P[]], `fill="#cfe5c0" ${o}`); for (const w of out.water) p.poly(w.rings as P[][], `fill="#9cc6e0" ${o} stroke="#246" stroke-width="1.5"`);
+  for (const b of list) p.poly(b.rings, `fill="${COL[b.status === 'kept' ? 'kept' + b.period : b.status]}" ${o} stroke="#555" stroke-width=".8"`);
+  for (const l of rings) p.line([...l, l[0]], 'stroke="#777" stroke-width="1.2"'); for (const t of trees) p.dot(t.p as P, 1.2 * k, 'fill="none" stroke="#3a7a30" stroke-width="1.2"'); p.dot([0, 0], 4.5 * k, 'fill="#4a8" stroke="#063"');
+  for (const b of list) for (const f of b.fronts) p.line([f.a, f.b], 'stroke="#c00" stroke-width="2"');
+  if (!under) { for (const b of list) { const c = centroid(b.rings[0]); if (Math.abs(area(b.rings[0])) > 45) { p.text(c, b.id.replace(/^75000|^7500/, ''), 9); p.text([c[0], c[1] + 1.6], `${b.eave.toFixed(0)} m${b.year ? ' ' + b.year : ''}`, 8, 'fill="#555"'); } for (const f of b.fronts) if (f.len > 4) { const m = lerp(f.a, f.b, .5); p.text([m[0] + f.n[0] * 1.6, m[1] + f.n[1] * 1.6], f.len.toFixed(1), 9, 'fill="#c00"'); } }
+    for (const s of out.streets) { const l = s.line as P[]; let best = 0, m: P = [0, 0], t = 0; for (let i = 1; i < l.length; i++) { const d = dist(l[i - 1], l[i]), c = lerp(l[i - 1], l[i], .5); if (d > best && Math.hypot(...c) < R) { best = d; m = c; t = Math.atan2(l[i][1] - l[i - 1][1], l[i][0] - l[i - 1][0]) * 180 / Math.PI; if (t > 90) t -= 180; if (t < -90) t += 180; } } p.line(l, 'stroke="#06c" stroke-width="1" stroke-dasharray="8 6"'); if (best > 12) p.text(m, s.name, 15, 'fill="#024" font-weight="bold"', t); } p.grid(50); }
+  await p.save('artifacts/' + file);
+}
+console.log('buildings', list.length, 'fronts', list.reduce((s, b) => s + b.fronts.length, 0), ['kept', 'replaced', 'lowered', 'restored'].map(k => k + ' ' + list.filter(b => b.status === k).length).join(', '), 'trees', trees.length, 'rings', rings.length, 'streets', out.streets.map(s => s.name).join('; ')); void bbox; void HOUSE; void WATER; void YARD; void BASIN_NORTH;

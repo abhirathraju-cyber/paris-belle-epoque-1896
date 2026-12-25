@@ -1,0 +1,3 @@
+/** Where the doors of the two rooms are, worked out from the kit itself: npx tsx tools/bake/doors.ts. The figures are copied into src/world/places.ts. */
+import { readFileSync } from 'node:fs'; import { building } from '../../src/kit/index.ts'; import { cornerBuildings } from '../../src/world/corner.ts'; void readFileSync;
+for (const q of cornerBuildings()) { if (!q.spec.edges.some(e => e.units?.some(u => u.room))) continue; const b = building(q.spec, q.seed, 0); for (const a of b.anchors) if (a.kind === 'door' || a.kind === 'awning' || a.room) console.log(q.id, a.kind, a.room ?? '', a.p.map(v => +v.toFixed(3)).join(' '), 'n', a.n.map(v => +v.toFixed(4)).join(' '), 'w', a.w?.toFixed(2)); }

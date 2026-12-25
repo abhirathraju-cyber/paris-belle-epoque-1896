@@ -1,0 +1,28 @@
+// @ts-nocheck
+/** Saint-Gervais-Saint-Protais, inside: its sheet for church.ts (M3's map only). Middle of the crossing; nave back to z = 27.6, choir and round end to -26.5, the Lady chapel behind it. What is known and what is inferred: docs/SOURCES.md. */
+import { abs, float, step } from 'three/tsl'; import { makeChurch, ring } from './church.ts';
+const A = 4.9, TR = 3.6, BAY = 6, L = TR + 4 * BAY, E = TR + 3 * BAY, AI = 6, AO = 10, CH = 12.8, NAVE = [0, 1, 2, 3].map(i => L - BAY * (i + .5)), CHOIR = [0, 1, 2].map(i => -TR - BAY * (i + .5)), ALL = [...NAVE, ...CHOIR], LC = E + AO + .7;
+const both = f => [1, -1].flatMap(s => f(s).map(([a, b, c, d]) => s > 0 ? [a, b, c, d] : [-c, b, -a, d]));
+/** the passage round the choir: a ring, walked in short straight pieces */ const RING = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24, x = Math.cos(a) * 8, z = -E - Math.sin(a) * 8; RING.push([x - 1.45, z - 1.45, x + 1.45, z + 1.45]); }
+const WALK = [[-A, -TR - .5, A, L], [-.95, -TR - 2.2, .95, -TR], ...both(() => [[AI, -E, AO, L - .4], [A - .3, -TR + .1, CH - .1, TR - .1]]), ...ALL.flatMap(z => both(() => [[AO - .4, z - 2.7, CH, z + 2.7]])), ...NAVE.flatMap(z => both(() => [[A - 1, z - 1.95, AI + 1, z + 1.95]])), ...RING, [-1.7, -LC - .6, 1.7, -E - 9], [-2.8, -LC - 6, 2.8, -LC - .3]];
+/** chairs, pulpit and stair, stands, stove, stoups, organ porch; in the chapels altars, confessionals, benches, the tomb; the altar of the Lady chapel */
+const kind = (i, west) => (i + (west ? 2 : 0)) % 3, PY = L - BAY * 3;
+const BLOCKS = [[.78, 2.9, 4.05, 20.25], [-4.05, 2.9, -.78, 20.25], [-4.9, PY - 2.2, -2.9, PY + 1.1], ...[-3.6, 3.6].map(x => [x - .45, -1.85, x + .45, -1.35]), [3.45, L - 5.4, 4.4, L - 4.4], ...[-4.9, 4.4].map(x => [x, L - 6.3, x + .5, L - 5.7]), [-1.75, L - 1.75, 1.75, L], [-1.7, -LC - 6, 1.7, -LC - 4.4], ...both(() => [[1.45, -LC - 4.9, 2.35, -LC - 3.6]]),
+  ...ALL.flatMap((z, i) => [0, 1].flatMap(w => { const k = kind(i, w), tomb = i === 6 && !w, d = tomb ? 1.4 : k === 0 ? 1.5 : k === 1 ? 1.1 : .85, h = tomb ? 1.95 : k === 0 ? 1.25 : 1.3, r = [[CH - d, z - h, CH, z + h], ...(k === 0 && !tomb ? [-1.15, 1.15].map(q => [CH - 2.05, z + q - .4, CH - 1.45, z + q + .4]) : [])]; return w ? r.map(([a, b, c, e]) => [-c, b, -a, e]) : r; }))];
+const floor = (x, z) => Math.abs(x) < A && z < -TR - .55 && z > -E ? (z < -TR - .9 ? .34 : .17) : 0;
+/** the nave points east by south-east: the sun comes from the right from morning to afternoon, over the door in the evening, through the round end early. c: middle of the pane, a: the way it faces */
+const WIN = [...ALL.map(z => ({ c: [5.7, 12.4, z], a: 90, w: 1.7, h: 2.7, k: .5, sun: 1 })), { c: [CH + .6, 11, 0], a: 90, w: 2.2, h: 4.6, k: .5, sun: 1 }, { c: [0, 12.6, L + .6], a: 180, w: 2.5, h: 3.3, k: .5, sun: 1 }, ...[-36, 0, 36].map(a => ({ c: ring(a, 12.4, 5.7, -E), a, w: .82, h: 2.7, k: .5, sun: a ? 0 : 1 }))];
+const CHAIRS = []; for (let z = 20.0; z > 3.3; z -= .92) for (const s of [-1, 1]) CHAIRS.push([s * 1.0, z]);
+const at = (row, x) => [x, CHAIRS[row * 2][1]];
+/** a Tuesday in May: few people in so large a church */
+const cast = (sit, MAN) => [sit('people-grandmother', 0, ...at(16, 1.56), 0, 'sit_pray_woman', { bow: .12 }), sit('people-bourgeoise', 0, ...at(14, -1.56), 0, 'sit_read', { bow: 0, book: true, hours: [9, 19] }), sit(MAN + 'oldworkman', 1, ...at(10, 2.68), 0, 'sit_pray', { bare: true, bow: .12, hours: [6, 13] }), sit(MAN + 'gentleman', 1, ...at(12, 2.12), 0, 'sit_crossed', { bare: true, bow: .1, hours: [14, 20] }), sit('people-lady', 1, ...at(15, 2.68), 0, 'sit_read', { bow: 0, book: true, hours: [15, 20] }), sit('people-laundress', 1, ...at(7, -2.12), 0, 'sit_pray_woman', { bow: 0, hours: [12, 20] })];
+/** FRONT, IN: middle of the front of Salomon de Brosse and the way in (src/world/corner.ts) */
+export const OPEN = 6, SHUT = 20, SHEET = { name: 'gervais', FRONT: [-1087.6, -289.2], IN: [.805, .593], TURN: Math.atan2(-.805, -.593), title: 'Saint-Gervais', stand: 2.4, reach: 6.8, door: { sill: 1.83, z: .2 }, deep: L + .7, OPEN, SHUT, WALK, BLOCKS, WIN, CHAIRS, floor, cast, start: L - 5.6, out: L - 3.0, gaze: [-14, 7.5],
+  light: { glass: 'glass.webp', glow: [0, 5.2, NAVE[3]], choirAt: -TR, beam: 27, mist: .3, dust: [4600, 9.6, 17, 44, 4], floorAt: p => float(.34).mul(step(p.z, -TR - .9)).mul(step(-E, p.z)).mul(step(abs(p.x), A)), panes: { high_e: .62, high_w: .5, low_e: .42, low_w: .36, trans_e: .6, trans_w: .5, west: .5, apse: .6, round: .42, lady: .55 } },
+  waits: f => Math.abs(Math.abs(f[0]) - 3.6) < .5 && Math.abs(f[2] + 1.6) < .3 || f[2] < -LC - 3.4 && f[2] > -LC - 5 && Math.abs(f[0]) > 1.3,
+  looks: [{ near: (x, z) => Math.abs(x) < 1.6 && z < -LC - 1.2 && z > -LC - 4, label: 'Look up at the crown', say: 'A crown of stone, eight feet across, hangs from the vault. It has hung there since 1517.' },
+    { near: (x, z) => x > AO && Math.abs(z - CHOIR[2]) < 2.6, label: 'Look at the tomb', say: 'Michel Le Tellier, chancellor of Louis XIV. Two ladies in marble mourn him, not too much.' },
+    { near: (x, z) => Math.abs(x) < 1.1 && z < -TR - 1.0 && z > -TR - 2.6, label: 'Look at the stalls', say: 'Old oak, carved under the seats with trades and jokes. Somebody has taken a chisel to the ones that went too far.' },
+    { near: (x, z) => Math.abs(x) < 2.6 && Math.abs(z - (L - 3.4)) < 1.0 && Math.abs(x) > 1.4, label: 'Look at the organ', say: 'Couperins played it from father to son and nephew for more than a hundred and seventy years.' },
+    { near: (x, z) => Math.abs(x) > 3.6 && Math.abs(x) < A && Math.abs(z - (L - 6)) < 1.1, label: 'Touch the holy water', say: 'Cold, and a little dusty.' }] };
+export const makeGervais = g => makeChurch(g, SHEET);

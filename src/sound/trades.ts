@@ -1,0 +1,19 @@
+/** What the streets of the bigger map (M3) need and arithmetic can make: the narrow street's echo, a beaten carpet, a flat iron on its stand, iron weights on a scale. Runs in rosiers.worker.ts; not in the public build. */
+import { echo, mulberry, type Spec } from './space.ts'; import { RATE, dc, join, peak, ring, type Made } from './made.ts';
+/** fronts 5 to 6 m apart and four to six storeys high: the first answers come within 40 ms, close together, and go up between the walls rather than on */
+const NARROW: Spec = { len: .75, t60: .62, start: .005, dark: .36, rise: .01, rough: .1, taps: [[6, .9], [11, 1], [16, 1], [21, .9], [27, .85], [32, .8], [38, .7], [44, .62], [51, .54], [59, .46], [68, .38], [79, .3], [93, .22], [112, .16]] };
+const FAR: Record<string, Spec> = {
+  /* 28 by 42 m of cut stone under a timber roof 8 m up, full of people and canvas: a soft long answer */ market: { len: 1.5, t60: 1.3, start: .012, dark: .26, rise: .06, rough: .35, taps: [[25, .5], [38, .55], [49, .6], [66, .45], [83, .5], [104, .35], [126, .4], [165, .25]] },
+  /* a stone barrel over water, some 20 m deep: hard, dense, long */ vault: { len: 1.9, t60: 1.8, start: .008, dark: .36, rise: .03, rough: .12, taps: [[14, .9], [22, 1], [31, .9], [43, .8], [58, .7], [77, .55], [101, .45], [140, .3]] },
+  /* the low quay: one high wall behind, open water before */ port: { len: .6, t60: .42, start: .012, dark: .34, rise: .03, rough: .18, taps: [[18, 1], [27, .7], [46, .5], [61, .25]] } };
+/** a cane beater on wool: a slap, the thud behind it, dust coming away */
+function beat(seed: number) { const n = Math.round(.42 * RATE), y = new Float32Array(n), e = new Float32Array(n), rnd = mulberry(seed); for (let i = 0; i < 160; i++) e[i] = (rnd() * 2 - 1) * (1 - i / 160); ring(e, 74 + rnd() * 14, 4, y, 2.2); ring(e, 168 + rnd() * 30, 3.5, y, 1.8); ring(e, 420, 2, y, 1.1); ring(e, 980 + rnd() * 200, 1.6, y, .8); let lp = 0; for (let i = 0; i < n; i++) { const t = i / RATE; lp += .3 * (rnd() * 2 - 1 - lp); y[i] += lp * (.05 * Math.exp(-t / .012) + .006 * Math.exp(-t / .12)); } return peak(dc(y), .8); }
+/** two knocks of iron on iron, damped by a table: [ringing parts], how long they ring, time to the second knock */
+function clank(seed: number, parts: [number, number, number][], again: number) { const n = Math.round(.5 * RATE), y = new Float32Array(n), e = new Float32Array(n), rnd = mulberry(seed); for (const [at, g] of [[0, 1], [again * (.85 + rnd() * .3), .45]]) { const i0 = Math.round(at * RATE); for (let i = 0; i < 40; i++) e[i0 + i] += g * (rnd() * 2 - 1) * (1 - i / 40); } for (const [f, q, g] of parts) ring(e, f * (.96 + rnd() * .08), q, y, g); const f = .03 * RATE; for (let i = 0; i < f; i++) y[n - 1 - i] *= i / f; return peak(dc(y), .7); }
+export const make = (): Made[] => [join('m_carpet', [1, 2, 3, 4].map(beat)),
+  /* five pounds of iron set down */ join('m_iron', [11, 12, 13].map(s => clank(s, [[120, 5, 1.6], [310, 7, 1.2], [1180, 26, .8], [2070, 34, .6], [3350, 40, .35]], .05))),
+  /* a weight on the pan, and the pan settling */ join('m_weight', [21, 22, 23, 24].map(s => clank(s, [[240, 6, .8], [890, 40, .9], [1730, 60, .9], [2890, 70, .6], [4300, 60, .3]], .09))),
+  /* a wheel over the gap between two rails */ join('m_joint', [31, 32, 33].map(s => clank(s, [[62, 4, 2.6], [128, 6, 1.6], [410, 12, .7], [1240, 24, .3]], .022))),
+  /* the butt of a rifle set down on stone: wood shod with iron, and the sling's swivel */ join('m_butt', [41, 42].map(s => clank(s, [[190, 4, 1.8], [470, 6, 1.1], [1350, 14, .5], [3900, 40, .16]], .06))),
+  /* the lid of a bookseller's box */ join('m_lid', [51, 52, 53].map(s => clank(s, [[118, 3.5, 2.2], [260, 5, 1.4], [540, 6, .8], [980, 8, .3]], .07)))];
+export const echoes = (rate: number) => Object.entries({ narrow: NARROW, ...FAR }).map(([kind, s], i) => ({ kind, l: echo(s, 777 + i * 10, rate), r: echo(s, 1777 + i * 10, rate) }));

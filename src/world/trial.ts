@@ -1,0 +1,5 @@
+// @ts-nocheck  development only: figures side by side in the real scene. Not imported by the game.
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshPhysicalNodeMaterial } from 'three/webgpu'; import { actor, cast } from './actors.ts';
+export async function scan(S, url, x, z, turn, y = 0) { const g = await new GLTFLoader().loadAsync(url), o = g.scene; o.traverse(q => { if (!q.isMesh) return; const m = new MeshPhysicalNodeMaterial({ map: q.material.map, roughness: .72, specularIntensity: .5 }); q.material = m; q.castShadow = q.receiveShadow = true; q.frustumCulled = false; }); o.position.set(x, y, z); o.rotation.y = turn; S.scene.add(o); return o; }
+export async function ours(S, name, clip, x, z, turn, look = 0, y = 0) { const a = await actor('people-' + name, { person: true, clips: 'people-clips', look }); a.play(clip, 0, 1.3); a.put(x, z, turn, y); a.far[0] = 40; S.scene.add(a.group); return a; }
+export const clear = keep => { for (const a of cast) if (!keep.includes(a) && a.busy !== undefined | 1) { a.fair = undefined; a.busy = 9; } };

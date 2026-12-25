@@ -1,0 +1,6 @@
+// @ts-nocheck
+/** Asks a helper for a piece of the land (land.worker.ts). In a build only: on the dev server a helper does not know which map is on, and the page makes it itself. `here` is what the page does if there is no help: no helper to be had, one that fails, or one that has not answered after LIMIT ms. Only the first outcome counts. */
+const LIMIT = 15000;
+export const land = (job, here) => !import.meta.env.PROD || typeof Worker === 'undefined' ? Promise.resolve().then(here) : new Promise((ok, fail) => { let w = null, over = false, clock = 0;
+  const end = () => { over = true; clearTimeout(clock); w?.terminate(); }, no = why => { if (over) return; end(); console.warn('land made on the page:', why); try { ok(here()); } catch (x) { fail(x); } };
+  try { w = new Worker(new URL('./land.worker.ts', import.meta.url), { type: 'module' }); w.onerror = e => no(e.message || 'the helper failed'); w.onmessageerror = () => no('unreadable answer'); w.onmessage = e => { if (over) return; if (!e.data || e.data.error) return no(e.data?.error ?? 'empty answer'); end(); ok(e.data); }; clock = setTimeout(() => no('no answer in time'), LIMIT); w.postMessage(job); } catch (x) { no(String(x)); } });

@@ -1,0 +1,6 @@
+/** How many houses must stand near the rider at once, along every M3 way: the number for the budget in docs/M3.md.   npx tsx tools/m3/held.ts */
+import { readFileSync, statSync } from 'node:fs'; import { AREAS } from './areas.ts'; import { dist, lerp, type P } from '../bake/geo.ts';
+const mid = (b: any): P => { const r = b.rings[0]; return [r.reduce((s: number, p: P) => s + p[0], 0) / r.length, r.reduce((s: number, p: P) => s + p[1], 0) / r.length]; };
+const live = JSON.parse(readFileSync('src/world/city.json', 'utf8')).buildings.map(mid) as P[], add = AREAS.map(A => JSON.parse(readFileSync(`raw/m3/world/${A.id}.json`, 'utf8')).buildings.map(mid) as P[]), all = [...live, ...add.flat()];
+console.log('today', live.length, 'with M3', all.length, 'gz kB', AREAS.map(A => Math.round(statSync(`raw/m3/world/${A.id}.json`).size / 1e3)).join(' '), '(raw)');
+for (const R of [105, 250, 350]) console.log(`within ${R} m:`, AREAS.map(A => { let m = 0, s = 0, n = 0; for (const l of A.ride) for (let i = 1; i < l.length; i++) for (let t = 0; t < dist(l[i - 1], l[i]); t += 20) { const p = lerp(l[i - 1], l[i], t / dist(l[i - 1], l[i])), k = all.filter(q => dist(p, q) < R).length; m = Math.max(m, k); s += k; n++; } return `${A.id} most ${m} mean ${Math.round(s / n)}`; }).join(' | '));

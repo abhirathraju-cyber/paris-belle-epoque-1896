@@ -1,0 +1,43 @@
+name: Historical correction
+description: Something in the game was not like that in May 1896. No coding needed. / Une erreur historique (en français si vous préférez).
+title: "[History] "
+labels: ["history"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where is it?
+      description: A street, a building, a room, or something a person says.
+      placeholder: Rue des Francs-Bourgeois, corner of the Rue Vieille-du-Temple
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What does the game show?
+      description: You can drop a picture of the screen in here.
+    validations:
+      required: true
+  - type: textarea
+    id: accurate
+    attributes:
+      label: What would be right for May 1896?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A book and page, a dated photograph, an archive number or a link. If you know it another way, say how.
+    validations:
+      required: true
+  - type: dropdown
+    id: sure
+    attributes:
+      label: How sure are you?
+      options:
+        - Certain, the source is about May 1896
+        - Likely, the source is from a few years before or after
+        - A guess worth checking
+    validations:
+      required: true

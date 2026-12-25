@@ -1,0 +1,5 @@
+// @ts-nocheck
+/** Tram tracks: middle lines through a few points, and the smooth line through them. The two in the Rue Saint-Antoine are those of line TK, Louvre - Charenton (no car of it runs yet); from the fifth point on, the second is the track of TI, Bastille - Saint-Ouen, which starts on the square. */
+type P = [number, number];
+export const LINES: P[][] = [[[-205, -42], [-145, -30.5], [-109, -23.5], [-70, -14.5], [-45, -7], [-28, 6], [-19, 24], [-4, 32], [16, 30], [34, 14], [60, 1], [100, 1], [130, 30]], [[-205, -45.2], [-145, -33.7], [-109, -26.7], [-70, -17.7], [-44, -13], [-28, -22], [-20, -38], [-17, -70], [-22, -110], [-30, -180], [-38, -258]]];
+export const smooth = (l: P[], n = 10): P[] => { const o: P[] = []; for (let i = 0; i < l.length - 1; i++) { const p = [l[Math.max(0, i - 1)], l[i], l[i + 1], l[Math.min(l.length - 1, i + 2)]]; for (let k = 0; k < n; k++) { const t = k / n, f = (c: number) => .5 * (2 * p[1][c] + (p[2][c] - p[0][c]) * t + (2 * p[0][c] - 5 * p[1][c] + 4 * p[2][c] - p[3][c]) * t * t + (3 * p[1][c] - p[0][c] - 3 * p[2][c] + p[3][c]) * t ** 3); o.push([f(0), f(1)]); } } o.push(l.at(-1)); return o; };

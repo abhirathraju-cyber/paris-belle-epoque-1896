@@ -1,0 +1,387 @@
+[
+ {
+  "item": "Cobblestone 05",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/cobblestone_05",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Cobblestone Square",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/cobblestone_square",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Cobblestone Floor 08",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/cobblestone_floor_08",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Cobblestone 01",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/cobblestone_01",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Square Cobblestone",
+  "author": "Sơn Nguyễn",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/square_cobblestone",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Sandy Gravel",
+  "author": "Charlotte Baglioni",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/sandy_gravel",
+  "use": "textures: joints, gravel"
+ },
+ {
+  "item": "Gravelly Sand",
+  "author": "Dario Barresi",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/gravelly_sand",
+  "use": "textures: joints, sand"
+ },
+ {
+  "item": "Dirt",
+  "author": "Charlotte Baglioni",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/dirt",
+  "use": "textures: dung, joints"
+ },
+ {
+  "item": "Granite Tile 03",
+  "author": "Charlotte Baglioni",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/granite_tile_03",
+  "use": "textures: granite"
+ },
+ {
+  "item": "Rectangular Paving",
+  "author": "Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/rectangular_paving",
+  "use": "textures: slab footway"
+ },
+ {
+  "item": "Stone Pavers",
+  "author": "Amal Kumar",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/stone_pavers",
+  "use": "textures: slab footway"
+ },
+ {
+  "item": "Clean Asphalt",
+  "author": "Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/clean_asphalt",
+  "use": "textures: asphalt"
+ },
+ {
+  "item": "Asphalt 04",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/asphalt_04",
+  "use": "textures: asphalt"
+ },
+ {
+  "item": "Asphalt 02",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/asphalt_02",
+  "use": "textures: asphalt cracks"
+ },
+ {
+  "item": "Bitumen",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/bitumen",
+  "use": "textures: asphalt"
+ },
+ {
+  "item": "White Plaster 02",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/white_plaster_02",
+  "use": "textures: limestone, plaster"
+ },
+ {
+  "item": "Grey Plaster",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/grey_plaster",
+  "use": "textures: limestone, plaster"
+ },
+ {
+  "item": "Grey Plaster 02",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/grey_plaster_02",
+  "use": "textures: plaster"
+ },
+ {
+  "item": "Worn Plaster Wall",
+  "author": "Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/worn_plaster_wall",
+  "use": "textures: plaster"
+ },
+ {
+  "item": "Beige Wall 002",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/beige_wall_002",
+  "use": "textures: limestone"
+ },
+ {
+  "item": "Large Sandstone Blocks",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/large_sandstone_blocks",
+  "use": "textures: limestone"
+ },
+ {
+  "item": "Sandstone Cracks",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/sandstone_cracks",
+  "use": "textures: limestone"
+ },
+ {
+  "item": "Brick Wall 006",
+  "author": "Jan Burghardt",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/brick_wall_006",
+  "use": "textures: brick"
+ },
+ {
+  "item": "Large Red Bricks",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/large_red_bricks",
+  "use": "textures: brick"
+ },
+ {
+  "item": "Medieval Red Brick",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/medieval_red_brick",
+  "use": "textures: brick"
+ },
+ {
+  "item": "Brick Wall 09",
+  "author": "Rob Tuytel, Matterfield",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/brick_wall_09",
+  "use": "textures: brick"
+ },
+ {
+  "item": "Roof Slates 03",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/roof_slates_03",
+  "use": "textures: slate"
+ },
+ {
+  "item": "Clay Roof Tiles 03",
+  "author": "Amal Kumar",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_03",
+  "use": "textures: tile"
+ },
+ {
+  "item": "Wood Planks Grey",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/wood_planks_grey",
+  "use": "textures: wood"
+ },
+ {
+  "item": "Green Metal Rust",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/green_metal_rust",
+  "use": "textures: iron"
+ },
+ {
+  "item": "Rust Coarse 01",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/rust_coarse_01",
+  "use": "textures: iron rust"
+ },
+ {
+  "item": "Oak Veneer 01",
+  "author": "Jenelle van Heerden",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/oak_veneer_01",
+  "use": "textures: oak"
+ },
+ {
+  "item": "Caban",
+  "author": "colormass, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/caban",
+  "use": "textures: wool"
+ },
+ {
+  "item": "Poly Wool Herringbone",
+  "author": "colormass, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/poly_wool_herringbone",
+  "use": "textures: wool"
+ },
+ {
+  "item": "Rough Linen",
+  "author": "colormass, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/rough_linen",
+  "use": "textures: cotton, canvas"
+ },
+ {
+  "item": "Brown Leather",
+  "author": "Rob Tuytel",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/brown_leather",
+  "use": "textures: leather"
+ },
+ {
+  "item": "Bark Platanus",
+  "author": "Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/bark_platanus",
+  "use": "textures: bark"
+ },
+ {
+  "item": "Japanese Sycamore",
+  "author": "Charlotte Baglioni",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/japanese_sycamore",
+  "use": "textures: bark"
+ },
+ {
+  "item": "Leafy Grass",
+  "author": "Charlotte Baglioni",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/leafy_grass",
+  "use": "textures: grass"
+ },
+ {
+  "item": "Sparse Grass",
+  "author": "Amal Kumar",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/sparse_grass",
+  "use": "textures: grass"
+ },
+ {
+  "item": "Gravel Floor 02",
+  "author": "Jenelle van Heerden, Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/gravel_floor_02",
+  "use": "textures: gravel"
+ },
+ {
+  "item": "Stadium Limestone Gravel Floor",
+  "author": "Dimitrios Savva",
+  "licence": "CC0 1.0",
+  "url": "https://polyhaven.com/a/stadium_limestone_gravel_floor",
+  "use": "textures: gravel"
+ },
+ {
+  "item": "PavingStones046",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/PavingStones046",
+  "use": "textures: setts"
+ },
+ {
+  "item": "PavingStones070",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/PavingStones070",
+  "use": "textures: setts"
+ },
+ {
+  "item": "Plaster007",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Plaster007",
+  "use": "textures: plaster"
+ },
+ {
+  "item": "Plaster006",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Plaster006",
+  "use": "textures: plaster"
+ },
+ {
+  "item": "PaintedPlaster017",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/PaintedPlaster017",
+  "use": "textures: plaster cracks"
+ },
+ {
+  "item": "Concrete034",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Concrete034",
+  "use": "textures: limestone"
+ },
+ {
+  "item": "Metal015",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Metal015",
+  "use": "textures: bronze"
+ },
+ {
+  "item": "Metal017",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Metal017",
+  "use": "textures: bronze"
+ },
+ {
+  "item": "PaintedMetal006",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/PaintedMetal006",
+  "use": "textures: iron chips"
+ },
+ {
+  "item": "Marble012",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Marble012",
+  "use": "textures: marble"
+ },
+ {
+  "item": "Wicker010A",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Wicker010A",
+  "use": "textures: wicker"
+ },
+ {
+  "item": "Gravel039",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Gravel039",
+  "use": "textures: gravel"
+ },
+ {
+  "item": "Grass004",
+  "author": "ambientCG (Lennart Demes)",
+  "licence": "CC0 1.0",
+  "url": "https://ambientcg.com/a/Grass004",
+  "use": "textures: grass"
+ }
+]

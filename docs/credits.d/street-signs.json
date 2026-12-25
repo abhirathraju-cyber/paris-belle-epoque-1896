@@ -1,0 +1,100 @@
+[
+ {
+  "item": "Old Standard TT (font)",
+  "author": "Alexey Kryukov",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/oldstandardtt",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Abril Fatface (font)",
+  "author": "TypeTogether",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/abrilfatface",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Chonburi (font)",
+  "author": "Cadson Demak",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/chonburi",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Bevan (font)",
+  "author": "Vernon Adams",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/bevan",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Zilla Slab (font)",
+  "author": "Typotheque / Mozilla",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/zillaslab",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Archivo (font)",
+  "author": "Omnibus-Type",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/archivo",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "League Gothic (font)",
+  "author": "The League of Moveable Type",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/leaguegothic",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Anton SC (font)",
+  "author": "Vernon Adams",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/antonsc",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Pinyon Script (font)",
+  "author": "Nicole Fally",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/pinyonscript",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Petit Formal Script (font)",
+  "author": "Impallari Type",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/petitformalscript",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Playfair Display SC (font)",
+  "author": "Claus Eggers Sørensen",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/playfairdisplaysc",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Oranienbaum (font)",
+  "author": "Oleg Pospelov, Jovanny Lemonad",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/oranienbaum",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "Rouge Script (font)",
+  "author": "Sabrina Mariela Lopez",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/rougescript",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ },
+ {
+  "item": "BioRhyme (font)",
+  "author": "Aoife Mooney",
+  "licence": "SIL Open Font License 1.1",
+  "url": "https://github.com/google/fonts/tree/main/ofl/biorhyme",
+  "use": "lettering drawn into public/tex/signs.webp and the notices in posters.webp; the font files are not shipped"
+ }
+]

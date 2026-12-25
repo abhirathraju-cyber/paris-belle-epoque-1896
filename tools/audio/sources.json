@@ -1,0 +1,128 @@
+{
+ "hooves": [
+  "GOLD_TAPE_38_Horses__G38-10-Horse Walks on Pavement.mp3",
+  "Red_Library_Animals_Horses_1__R13-17-Horse on Stone.mp3"
+ ],
+ "wheel_light": [
+  "Red_Library_Wagons__R22-03-Wagon Rolls with Rattles.mp3",
+  "Red_Library_Wagons__R27-26-Wagon Roll Constant.mp3"
+ ],
+ "wheel_heavy": [
+  "Red_Library_Wagons__R28-01-Large Wood Wagon By.mp3"
+ ],
+ "crowd": [
+  "GOLD_TAPE_28_29_30_Crowds__G30-66-Calmer Foreign Crowd Walla.mp3",
+  "GOLD_TAPE_28_29_30_Crowds__G30-68a-Loud French Crowd Walla.mp3",
+  "GOLD_TAPE_28_29_30_Crowds__G30-69-Outdoor Crowd Walla.mp3"
+ ],
+ "steps": [
+  "Red_Library_Footsteps_2__R10-50-Footsteps On Hard Stone.mp3",
+  "Red_Library_Footsteps_2__R10-53-Slow Deliberate Footsteps.mp3"
+ ],
+ "sparrows": [
+  "aporee_40312_46041__mariemoineaux220520h27.mp3"
+ ],
+ "cafe": [
+  "GOLD_TAPE_28_29_30_Crowds__G30-64-French Group Walla.mp3",
+  "GOLD_TAPE_28_29_30_Crowds__G30-68a-Loud French Crowd Walla.mp3",
+  "GOLD_TAPE_28_29_30_Crowds__G30-72-French Male Walla.mp3"
+ ],
+ "few": [
+  "GOLD_TAPE_28_29_30_Crowds__G30-72-French Male Walla.mp3"
+ ],
+ "harness": [
+  "Red_Library_Foley_Props_1__R12-59-Saddle and Tack Foley.mp3",
+  "Red_Library_Foley_Props_1__R12-62-Bridle and Leather Foley.mp3"
+ ],
+ "snort": [
+  "Red_Library_Animals_Horses_1__R13-04-Horse Snort.mp3"
+ ],
+ "bell_hour": [
+  "aporee_68513_79359__TrithStLegerGraveTintementMix.mp3"
+ ],
+ "bell_half": [
+  "aporee_68513_79355__TrithStLegerAigueTintementMix.mp3"
+ ],
+ "bell_far": [
+  "aporee_59573_68396__TourduGuet16h.mp3"
+ ],
+ "horn": [
+  "Red_Library_Bells_Horns_Whistles__R12-46-Blowing Note on Cow Horn.mp3"
+ ],
+ "air_square": [
+  "aporee_55707_63672__AMBPARISEVENINGPLACEDESVOSGESFOUNTAINSMSSCHOEPSMATRICED.mp3"
+ ],
+ "swifts": [
+  "aporee_57371_65652__MJC031.mp3"
+ ],
+ "pigeons": [
+  "Red_Library_Animals_Birds__R01-28-Pigeon Coos.mp3",
+  "Red_Library_Animals_Birds__R21-40b-Bird Wings Flapping.mp3"
+ ],
+ "dog": [
+  "Red_Library_Animals_Dogs__R01-62-Single Dog Barks.mp3",
+  "Red_Library_Animals_Dogs__R29-56-Large Dog Barks Outdoors.mp3"
+ ],
+ "cat": [
+  "GOLD_TAPE_12_Animals__G12-36-Cat Meows.mp3"
+ ],
+ "door": [
+  "SSE_Library_DOORS__WOOD__DOORWood_Light wooden door open & close_CHS_USC.mp3",
+  "SSE_Library_DOORS__WOOD__DOORWood_Wooden door opens and closes_CS_USC.mp3"
+ ],
+ "shopbell": [
+  "Red_Library_Bells_Horns_Whistles__R04-62-Shop Bell.mp3"
+ ],
+ "fountain": [
+  "SSE_Library_WATER__FOUNTAIN__WATRFoun_Water fountain; decorative; courtyard_CS_USC.mp3"
+ ],
+ "rain": [
+  "Red_Library_Nature_Rain__R22-16-Rain on Hard Surface.mp3"
+ ],
+ "rain_awning": [
+  "SSE_Library_RAIN__INTERIOR__RAINInt_Rain on a flat roof_CS_USC.mp3"
+ ],
+ "laugh": [
+  "Red_Library_Crowds_Indoor_2__R15-84-Intimate Group Laughing.mp3"
+ ],
+ "gasp": [
+  "Red_Library_Crowds_Indoor_2__R27-20-Small Crowd Gasps.mp3"
+ ],
+ "whistle_train": [
+  "GOLD_TAPE_47_48_49_Trains__G48-07-Distant Steam Train Whistle.mp3",
+  "GOLD_TAPE_47_48_49_Trains__G48-09-Foreign Steam Train Whistle.mp3"
+ ],
+ "chair": [
+  "Red_Library_Foley_Props_5__R30-08-Big Wooden Scrape and Quick Movement.mp3"
+ ],
+ "table": [
+  "Red_Library_Foley_Props_2__R19-11-Set Cup Down on Table.mp3",
+  "Red_Library_Foley_Props_5__R28-32-Bottles Moving on Wood Surface.mp3",
+  "Red_Library_Foley_Props_5__R30-23-Pour Liquid from Bottle to Glass.mp3"
+ ],
+ "coins": [
+  "Red_Library_Foley_Props_1__R15-81-Metal Clanking Coins.mp3",
+  "Red_Library_Foley_Props_4__R17-58-Money Down at a Poker Game.mp3",
+  "Red_Library_Foley_Props_5__R27-31-Bag of Treasure Moves or Spills.mp3"
+ ],
+ "match": [
+  "Red_Library_Foley_Props_1__R16-13-Match Being Struck and Lit.mp3"
+ ],
+ "broom": [
+  "Red_Library_Foley_Props_2__R18-41-Push Broom, Dirty Floor.mp3"
+ ],
+ "paper": [
+  "Red_Library_Foley_Props_1__R15-04-Newspaper Being Opened.mp3",
+  "Red_Library_Foley_Props_2__R17-42-Paper Rattling.mp3"
+ ],
+ "anvil": [
+  "Red_Library_Tools__R28-41-Hammer Metal Stakes or Nails.mp3",
+  "aporee_14355_16708__HosingenNaturparkhausFamilienfestSchmiedNageln.mp3"
+ ],
+ "piano": [
+  "musopen-chopin__Prelude Op. 28 no. 7.mp3"
+ ],
+ "book": [
+  "Red_Library_Foley_Props_2__R17-54-Turning Magazine Pages.mp3"
+ ]
+}

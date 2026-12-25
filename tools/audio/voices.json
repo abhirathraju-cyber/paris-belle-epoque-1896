@@ -1,0 +1,285 @@
+{
+ "man": [
+  65,
+  0,
+  64,
+  63,
+  7
+ ],
+ "woman": [
+  "S",
+  4,
+  62,
+  69
+ ],
+ "waiter": [
+  67
+ ],
+ "player": [
+  5
+ ],
+ "slow": {
+  "65": 0.84,
+  "63": 0.92,
+  "62": 0.92,
+  "0": 0.95,
+  "7": 0.95,
+  "S": 0.95
+ },
+ "cries": [
+  {
+   "say": "Du mouron pour les p'tits oiseaux !",
+   "who": 4,
+   "base": 262,
+   "hold": 1.5,
+   "last": 1.3,
+   "notes": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    4,
+    7,
+    5
+   ]
+  },
+  {
+   "say": "À la tendresse, la verduresse !",
+   "who": 62,
+   "base": 247,
+   "hold": 1.6,
+   "last": 1.2,
+   "notes": [
+    0,
+    0,
+    7,
+    7,
+    5,
+    4,
+    4,
+    2,
+    0
+   ]
+  },
+  {
+   "call": true,
+   "say": "Ohé ! Ohé, là !",
+   "who": 0,
+   "base": 147,
+   "hold": 2.0,
+   "last": 1.2,
+   "notes": [
+    7,
+    7,
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "say": "Voilà le vitrier !",
+   "who": 7,
+   "base": 196,
+   "hold": 1.6,
+   "last": 1.5,
+   "notes": [
+    0,
+    0,
+    5,
+    9,
+    9,
+    7
+   ]
+  },
+  {
+   "say": "Couteaux, ciseaux, à repasser !",
+   "who": 64,
+   "base": 165,
+   "hold": 1.4,
+   "last": 1.2,
+   "notes": [
+    0,
+    5,
+    0,
+    5,
+    5,
+    4,
+    2,
+    0
+   ]
+  },
+  {
+   "call": true,
+   "say": "Ohé ! Oh là, oh !",
+   "who": 65,
+   "base": 131,
+   "hold": 2.0,
+   "last": 1.4,
+   "notes": [
+    0,
+    7,
+    7,
+    5,
+    0
+   ]
+  },
+  {
+   "say": "Voilà le plaisir, mesdames, voilà le plaisir !",
+   "who": 4,
+   "base": 247,
+   "hold": 1.5,
+   "last": 1.3,
+   "notes": [
+    0,
+    0,
+    0,
+    5,
+    9,
+    7,
+    5,
+    5,
+    4,
+    4,
+    2,
+    4,
+    0
+   ]
+  },
+  {
+   "say": "Demandez la Presse, édition du soir !",
+   "who": 7,
+   "base": 208,
+   "hold": 1.2,
+   "last": 0.9,
+   "notes": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    5,
+    3,
+    3,
+    0,
+    0
+   ]
+  }
+ ],
+ "mutter": [
+  [
+   "Enfin, vous savez bien ce que c'est.",
+   0
+  ],
+  [
+   "Alors là, je n'en sais rien, moi.",
+   64
+  ],
+  [
+   "Oui, oui, c'est ça.",
+   63
+  ],
+  [
+   "Enfin, vous savez bien ce que c'est.",
+   "S"
+  ],
+  [
+   "Alors là, je n'en sais rien, moi.",
+   4
+  ],
+  [
+   "Oui, oui, c'est ça.",
+   62
+  ]
+ ],
+ "also": {
+  "Bonjour, monsieur. Et pour vous ?": [
+   "man",
+   "woman"
+  ],
+  "Bonsoir, monsieur. Et pour vous ?": [
+   "man",
+   "woman"
+  ],
+  "Allons, Émile. C'est au 12, comme hier soir.": [
+   "man"
+  ],
+  "Non ! Baptiste ? Le grand Baptiste du 46e ?": [
+   "man"
+  ],
+  "Anarchiste !": [
+   "man"
+  ],
+  "Rentier !": [
+   "man"
+  ],
+  "Maman ! Mamaaan !": [
+   "child"
+  ],
+  "Un café. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Un café au lait. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Un verre de rouge. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Un verre de blanc. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Un bock. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Une absinthe. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Une limonade. Tout de suite, monsieur !": [
+   "waiter"
+  ],
+  "Neuf heures à piquer des manches. Neuf heures !": [
+   "woman"
+  ],
+  "Et demain, l'autre manche.": [
+   "woman"
+  ],
+  "Elle m'a fait recommencer l'ourlet. Trois fois !": [
+   "woman"
+  ],
+  "Mange. Un ourlet, ça attend. Le pain chaud, non.": [
+   "woman"
+  ],
+  "Lequel ? Le grand, ou celui du dimanche d'avant ?": [
+   "woman"
+  ],
+  "Complet ! Toujours complet !": [
+   "man"
+  ],
+  "Charbon ! Place, place !": [
+   "man"
+  ],
+  "Ballons rouges, ballons bleus !": [
+   "man"
+  ],
+  "Gare ! Gare devant !": [
+   "man"
+  ],
+  "Voyons voir…": [
+   "waiter"
+  ],
+  "On se reverra !": [
+   "waiter"
+  ],
+  "Tu as froid ?": [
+   "man",
+   "woman"
+  ]
+ },
+ "say": {
+  "Allons, Émile. C'est au 12, comme hier soir.": "Allons, Émile. C'est au douze, comme hier soir.",
+  "Non ! Baptiste ? Le grand Baptiste du 46e ?": "Non ! Baptiste ? Le grand Baptiste du quarante-sixième ?",
+  "Maman ! Mamaaan !": "Maman ! Maman !",
+  "Du Louis XV, ça ? Louis quinze sous, oui.": "Du Louis Quinze, ça ? Louis quinze sous, oui."
+ }
+}

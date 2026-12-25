@@ -1,0 +1,9 @@
+[
+ {
+  "item": "Leaf atlas, bark tints and tree models (London plane, horse chestnut)",
+  "author": "This project (drawn and modelled by script)",
+  "licence": "own work",
+  "url": "tools/assets/street/trees*.py",
+  "use": "public/tex/leaves.webp, public/models/trees_*.glb, trees_leaves.bin. No third-party pixels or meshes; CC0 and public domain photographs on Wikimedia Commons (AnRo0002, MONGO) were looked at for leaf shape only"
+ }
+]

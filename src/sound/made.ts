@@ -1,0 +1,6 @@
+/** Tools for sounds made by arithmetic (temple.ts, rosiers.ts). */
+export const RATE = 24000; export type Made = { name: string; x: Float32Array; shots: [number, number][]; loop: number };
+export const dc = (x: Float32Array, k = .995) => { let a = 0, b = 0; for (let i = 0; i < x.length; i++) { const v = x[i]; b = v - a + k * b; a = v; x[i] = b; } return x; };
+export const peak = (x: Float32Array, to: number) => { let p = 0; for (const v of x) p = Math.max(p, Math.abs(v)); const g = to / (p || 1); for (let i = 0; i < x.length; i++) x[i] *= g; return x; };
+export const join = (name: string, l: Float32Array[]): Made => { const gap = Math.round(.05 * RATE), x = new Float32Array(l.reduce((n, q) => n + q.length + gap, gap)), shots: [number, number][] = []; let i = gap; for (const q of l) { x.set(q, i); shots.push([i / RATE, q.length / RATE]); i += q.length + gap; } return { name, x, shots, loop: 0 }; };
+/** a ringing part: two-pole resonance */ export const ring = (x: Float32Array, f: number, q: number, out: Float32Array, g: number) => { const r = Math.exp(-Math.PI * f / q / RATE), a = 2 * r * Math.cos(2 * Math.PI * f / RATE), b = -r * r, k = g * (1 - r); let y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const y = k * x[i] + a * y1 + b * y2; y2 = y1; y1 = y; out[i] += y; } };

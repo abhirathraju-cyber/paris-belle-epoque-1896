@@ -1,0 +1,3 @@
+/** A church's echo, the Temple's or another's, and its own sounds, worked out away from the picture. */
+import { churchEcho, make } from './temple.ts';
+self.onmessage = (e: MessageEvent) => { const { rate, mutter, from, church } = e.data as { rate: number; mutter?: Float32Array[]; from: number; church?: string }, send = (o: any, l: Float32Array[]) => (self as any).postMessage(o, l.map(q => q.buffer)); const l = churchEcho(rate, 0, church), r = churchEcho(rate, 1, church); send({ kind: 'hall', l, r }, [l, r]); /* without mutter: only the echo is wanted */ if (mutter) for (const m of make(mutter, from)) send({ made: m }, [m.x]); (self as any).postMessage({ done: true }); };

@@ -1,0 +1,25 @@
+"""Joinery, metal, cloth and other small things. v is up; wood grain runs along v."""
+from lib import *
+def paintedWood():
+    """neutral pale paint over pine: brush drag along v, drips, craquelure, chips. alpha: 1 paint (tint it), 0 bare wood"""
+    n, T = 1024, 1.; w, wh = src('wood_planks_grey', 2048); w, wh = w[:, 60:360], wh[:, 60:360]; w = cv2.resize(np.hstack([w, w[:, ::-1]]), (n, n), interpolation=cv2.INTER_AREA); g = flat(lum(w), (90, 40)); fib = fbm(n, 61, .8, 12, 420, ax=.025, ay=1.); br = fbm(n, 62, .9, 20, 300, ax=.04, ay=1.) + .5 * fbm(n, 63, 1.2, 4, 60, ax=.12, ay=1.)
+    crk = smooth(1.75, 2.3, fbm(n, 64, .7, 25, 300, ax=.07, ay=1.)) * smooth(-.4, 1.4, fbm(n, 65, 1.4, 2, 20)); mask = fbm(n, 66, 1.05, 5, 140, ax=.35, ay=1.) + .35 * fib + .55 * fbm(n, 60, 1.6, 2, 9) - .6; mask -= .42; chip = smooth(2.03, 2.11, mask); lift = smooth(1.9, 2.05, mask) - chip; bareA = smooth(2.11, 2.2, mask)
+    col = rgb(212, 211, 207) * E(1 + br * .020 + fbm(n, 67, 1.5, 2, 30) * .03 + (np.clip(g, .6, 1.4) - 1) * .08); dirt = smooth(0, 2.4, fbm(n, 68, 1.2, 3, 120, ax=.5, ay=1.)); col *= 1 - E(dirt) * np.array([.12, .14, .18]); col *= 1 - E(crk * .4); bare = rgb(120, 104, 84) * E(np.clip(g, .4, 1.6) * (1 + fib * .1)); col = mix(col, bare, E(chip)); col *= 1 - E(np.clip(blur(chip, 1.5) - chip, 0, 1) * .3)
+    h = br * .00006 + fib * .00005 + (np.clip(g, .5, 1.5) - 1) * .0004 - chip * .0006 + lift * .0002 - crk * .0004 + fbm(n, 69, 1.8, 2, 14) * .0006; save('paintedWood', level(col, .60), h, .42 + dirt * .16 + chip * .35 + crk * .2 + br * .015, T, (76, 86, 74), alpha=1 - .85 * bareA)
+def iron():
+    """oil paint on cast and wrought iron, many coats, rust breaking through. alpha: 1 paint (tint it), 0 rust"""
+    n, T = 1024, 1.; r, rh = src('rust_coarse_01', n, True); p, ph = src('PaintedMetal006', n); gm, gh = src('green_metal_rust', n, True); q = flat(lum(gm), 50); m = fbm(n, 71, 1.1, 5, 200) + .3 * fbm(n, 72, .7, 40, 400) + .55 * fbm(n, 70, 1.6, 2, 9) - .6; chip = smooth(1.98, 2.08, m); bareA = smooth(2.08, 2.2, m); halo = np.clip(blur(chip, 5) * 1.8, 0, 1) * (1 - chip); run = np.clip(blur(np.roll(chip, 14, 0), (22, 1.6)) * 2.4, 0, 1) * (1 - chip)
+    lump = fbm(n, 73, 1.5, 6, 90); col = rgb(206, 206, 204) * E(np.clip(q, .75, 1.2) * (1 + fbm(n, 74, 1.3, 3, 90) * .035)); col = mix(col, col * np.array([.74, .56, .42]), E(np.clip(halo * .5 + run * .8, 0, .85))); ru = level(r, .075, .9, rgb(112, 70, 48)) * E(flat(lum(src('sandy_gravel', n)[0]), 8) ** 2); col = mix(col, ru, E(chip))
+    h = lump * .00035 + fbm(n, 75, .7, 60, 400) * .00004 - chip * (.0007 - .0004 * fbm(n, 76, .7, 40, 400)) + np.clip(blur(chip, 2) - chip, 0, 1) * .0004; save('iron', level(col, .55), h, .40 + chip * .48 + .2 * run + halo * .15 + .03 * lump, T, (76, 86, 74), alpha=1 - .85 * bareA)
+def grunge():
+    """R streaks running down, G large blotches, B fine speckle, A leak stains hanging from their top edge. 0 clean, 1 dirty. No colour, load as linear"""
+    n = 1024; g = np.random.default_rng(80); s = np.zeros((n, n), f32)
+    for i in range(420):
+        x = g.uniform(0, n); y = g.uniform(0, n); l = g.uniform(80, 620) * g.uniform(.4, 1); w = g.uniform(1.2, 9); k = g.uniform(.15, .75); N = int(l); yy = np.arange(N); xx = np.arange(-24, 25); c = np.cumsum(g.normal(0, .06, N)); prof = np.exp(-((xx[None] - c[:, None]) / (w * (1 - .5 * yy[:, None] / N))) ** 2) * smooth(0, 14, yy)[:, None] * (1 - yy[:, None] / N) ** .8 * k; I = np.ix_((yy + int(y)) % n, (xx + int(x)) % n); s[I] = 1 - (1 - s[I]) * (1 - prof)
+    s = np.clip(s * (.75 + .25 * fbm(n, 81, .8, 8, 300, ax=.1, ay=1.)) + .10 * np.clip(fbm(n, 82, 1., 10, 250, ax=.05, ay=1.), 0, 3), 0, 1); bl = norm(fbm(n, 83, 1.45, 2, 200) + .25 * fbm(n, 84, .8, 20, 300), .3); sp = np.clip(spots(n, 85, 5200, .9, 6, 2.4, .5, .6) * .8 + .25 * np.clip(fbm(n, 86, .3, 80, 500), 0, 3), 0, 1); leak = np.zeros((n, n), f32)
+    for i, (x, y) in enumerate([(120, 60), (420, 130), (760, 40), (930, 420), (250, 560), (600, 610), (60, 820), (840, 800)]):
+        w, l = g.uniform(38, 95), g.uniform(210, 400); N = int(l); yy = np.arange(N)[:, None]; xx = np.arange(-150, 151)[None]; f = np.zeros((N, 301), f32)
+        for _ in range(26): a = g.normal(0, .45) * w; ll = l * g.uniform(.25, 1) * np.exp(-(a / w) ** 2); ww = g.uniform(3, 15); f = 1 - (1 - f) * (1 - np.exp(-((xx - a - 3 * np.sin(yy / 40 + a)) / (ww * (1 - .4 * yy / N))) ** 2) * np.clip(1 - yy / ll, 0, 1) ** .7 * g.uniform(.2, .6))
+        f *= smooth(0, 5, yy); I = np.ix_((yy[:, 0] + y) % n, (xx[0] + x) % n); leak[I] = np.maximum(leak[I], f)
+    leak = np.clip(leak * (.8 + .2 * fbm(n, 87, .9, 8, 200, ax=.3, ay=1.)), 0, 1); a = np.dstack([s, bl, sp, leak]); k = [wp(a, OUT + '/grunge.webp', 80)]; k2 = [wp(half(a, 512), OUT + '/grunge.half.webp', 80)]; json.dump({'size': 4., 'px': n, 'kb': k, 'halfKb': k2, 'file': 'grunge.webp'}, open(RAW + '/meta/grunge.json', 'w')); print('grunge', k, a.mean((0, 1)), 'seam', [round(seam(a[..., i]), 2) for i in range(4)])
+SETS = dict(paintedWood=paintedWood, iron=iron, grunge=grunge)

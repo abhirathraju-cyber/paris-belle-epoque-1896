@@ -1,0 +1,11 @@
+node_modules
+dist
+artifacts
+reference
+/raw
+/data/raw
+/.tools
+.firebase
+.DS_Store
+.env*
+*.log

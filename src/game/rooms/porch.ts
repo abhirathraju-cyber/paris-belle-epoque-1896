@@ -1,0 +1,13 @@
+// @ts-nocheck
+/** The door of a church as seen from the street: the great doors stay shut, a small one cut in them (guichet) stands open by day, and one looks through it into the nave; shut, it is a shut door. Built by church.ts for a sheet with `door`: sill (its foot over y = 0), z (how far before the front), high, coat (its paint), pair (the other half of the great door is made here too).
+ *  Frame: the middle of the front, z out to the street. The view inside is a picture taken in the room itself (light_door.webp beside its other files). */
+import { BoxGeometry, Color, Group, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three/webgpu'; import { texture, uv, vec2, cameraPosition, positionWorld, vec3, dot, float } from 'three/tsl'; import { material } from '../../render/materials.ts'; import { leaf } from './temple-front.ts'; 
+const X0 = .1, WIDE = 1.02, OAK = [.095, .042, .019];
+export function porch(S, C, base) {
+  const coat = C.door.coat ?? OAK, wood = new MeshStandardNodeMaterial({ color: new Color(...coat), roughness: .8 }); const G = new Group(), D = C.door, H = D.high ?? 3; G.name = 'church door ' + C.name; G.position.set(C.FRONT[0], D.sill, C.FRONT[1]); G.rotation.y = Math.atan2(-C.IN[0], -C.IN[1]);
+  const pic = new MeshBasicNodeMaterial({ color: new Color(.012, .010, .008) }), pane = new Mesh(new PlaneGeometry(WIDE, H), pic); pane.position.set(X0 + WIDE / 2, H / 2, D.z + .004); G.add(pane);
+  /* the picture lies some metres behind the opening: it slides as one walks past */ new TextureLoader().load(base + 'light_door.webp', t => { t.colorSpace = SRGBColorSpace; const m = new MeshBasicNodeMaterial(), eye = cameraPosition.sub(positionWorld), side = dot(eye, vec3(-C.IN[1], 0, C.IN[0])).div(dot(eye, vec3(-C.IN[0], 0, -C.IN[1])).max(.4)).clamp(-1.6, 1.6); m.colorNode = texture(t, vec2(uv().x.mul(.5).add(.25).add(side.mul(-.15)), uv().y)).rgb.mul(float(.55)); pane.material = m; }, undefined, () => { });
+  const frame = [[X0 - .07, 0, X0, H + .07], [X0 + WIDE, 0, X0 + WIDE + .07, H + .07], [X0 - .07, H, X0 + WIDE + .07, H + .07]].map(([a, b, c, d]) => { const o = new Mesh(new BoxGeometry(c - a, d - b, .07), wood); o.position.set((a + c) / 2, (b + d) / 2, D.z + .035); o.castShadow = o.receiveShadow = true; return o; }); G.add(...frame);
+  const wing = leaf(-1, WIDE - .01, H - .01, true, coat); wing.position.set(X0 + WIDE, 0, D.z + .035); G.add(wing); /* the other half of the great door, shut, with its panels */ if (D.pair) { const shut = leaf(1, X0 - .07 + 1.1, H - .01, true, coat); shut.position.set(-1.1, 0, D.z - .01); G.add(shut); } S.scene.add(G);
+  return { G, open(k) { wing.rotation.y = 1.85 * k; pane.visible = k > .01; } };
+}

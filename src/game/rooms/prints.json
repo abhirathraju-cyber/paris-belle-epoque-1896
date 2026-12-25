@@ -1,0 +1,104 @@
+{
+ "size": [
+  2048,
+  2136
+ ],
+ "prints": {
+  "gare": {
+   "box": [
+    4,
+    4,
+    843,
+    512
+   ],
+   "w": 0.3,
+   "h": 0.1822,
+   "fr": "La gare de Vincennes, 1874",
+   "en": "The Vincennes station, 1874"
+  },
+  "vue": {
+   "box": [
+    855,
+    4,
+    889,
+    512
+   ],
+   "w": 0.52,
+   "h": 0.2995,
+   "fr": "La Bastille à vol d’oiseau, 1889",
+   "en": "The Bastille from the air, 1889"
+  },
+  "fete": {
+   "box": [
+    4,
+    524,
+    835,
+    640
+   ],
+   "w": 0.46,
+   "h": 0.3526,
+   "fr": "Souvenir du 14 juillet 1882",
+   "en": "Souvenir of 14 July 1882"
+  },
+  "boulevard": {
+   "box": [
+    847,
+    524,
+    597,
+    640
+   ],
+   "w": 0.2,
+   "h": 0.2144,
+   "fr": "La Colonne vue du boulevard, eau-forte",
+   "en": "The Column from the boulevard, etching"
+  },
+  "colonne": {
+   "box": [
+    1452,
+    524,
+    526,
+    720
+   ],
+   "w": 0.2,
+   "h": 0.2738,
+   "fr": "La Colonne de Juillet, eau-forte",
+   "en": "The July Column, etching"
+  },
+  "baudin": {
+   "box": [
+    4,
+    1252,
+    679,
+    880
+   ],
+   "w": 0.28,
+   "h": 0.3629,
+   "fr": "Rue Saint-Antoine, 1889",
+   "en": "Rue Saint-Antoine, 1889"
+  },
+  "tourelle": {
+   "box": [
+    691,
+    1252,
+    694,
+    880
+   ],
+   "w": 0.34,
+   "h": 0.4311,
+   "fr": "La maison à tourelle, 1887",
+   "en": "The house with the turret, 1887"
+  },
+  "lamoignon": {
+   "box": [
+    1393,
+    1252,
+    415,
+    880
+   ],
+   "w": 0.24,
+   "h": 0.5089,
+   "fr": "L’hôtel Lamoignon, eau-forte",
+   "en": "The Hôtel Lamoignon, etching"
+  }
+ }
+}

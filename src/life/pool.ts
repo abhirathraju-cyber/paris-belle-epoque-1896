@@ -1,0 +1,6 @@
+// @ts-nocheck
+/** The people the game sends about the streets: one pool of figures, made once while the page loads and used again and again round the player. scene.ts makes it when ?play is set. */
+import { actor } from '../world/actors.ts';
+/** how many of each. They all wear different colours; docs/PEOPLE.md */
+export const CAST = { workman: 36, porter: 14, customer: 48, gentleman: 42, oldworkman: 18, laundress: 22, lady: 38, bourgeoise: 34, marketwoman: 28, grandmother: 6, schoolboy: 28, policeman: 3, cabman: 3, waiter: 1, rider: 2, 's-carter': 3, 's-stallholder': 4, 's-grandmother': 2, 's-oldman': 2, 's-midinette': 3, student: 1, doctor: 1 };
+export async function pool(G) { const out = [], PC = { person: true, clips: 'people-clips' }; const files = []; const most = Math.max(...Object.values(CAST)); for (let i = 0; i < most; i++) for (const f in CAST) if (i < CAST[f]) files.push(f); /* no two of the same height: men and women within 4 %, children within 8 % */ for (const [i, f] of files.entries()) { const a = await actor('people-' + f, { ...PC, tall: 1 + (i * .618034 % 1 - .5) * (f === 'schoolboy' ? .16 : .08) }); a.file = f; a.managed = true; a.play('idle_a', 0); a.gone = 1; G.add(a.group); out.push(a); } return out; }

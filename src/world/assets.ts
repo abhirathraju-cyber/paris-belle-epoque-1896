@@ -1,0 +1,18 @@
+// @ts-nocheck
+/** Loads our GLB files, swaps in the city's materials, and sets things out as instances. */
+import { BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, Object3D, Quaternion, Vector3, Color, Euler } from 'three/webgpu'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { material } from '../render/materials.ts'; import { load, near, whole } from './files.ts';
+const once = f => { const m = new Map(); return (n, ...a) => { let p = m.get(n); if (!p) m.set(n, p = f(n, ...a).then(g => { if (g) dress(g.scene); return g; })); return p; }; };
+/** a model with our materials: the whole file; or first without its closest level, and that level some time after the scene is shown (files.ts) */
+export const glb = once(whole), glbFirst = once(load); const closeUp = once(near); export const glbNear = (n, rank = 50) => { near(n, rank); return closeUp(n, rank); };
+export const white = g => { if (!g.attributes.color) { g.setAttribute('color', new BufferAttribute(new Uint8Array(g.attributes.position.count * 4).fill(255), 4, true)); } else if (g.attributes.color.itemSize === 3) { const s = g.attributes.color, n = new Float32Array(s.count * 4); for (let i = 0; i < s.count; i++) { n[i * 4] = s.getX(i); n[i * 4 + 1] = s.getY(i); n[i * 4 + 2] = s.getZ(i); n[i * 4 + 3] = 1; } g.setAttribute('color', new BufferAttribute(n, 4)); } if (!g.attributes.uv) g.setAttribute('uv', new BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); return g; };
+export function dress(root) { root.traverse(o => { if (o.isMesh) { white(o.geometry); o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } }); return root; }
+const M = new Matrix4();
+/** meshes of a node, each with its matrix relative to the node */
+export function partsOf(node) { node.updateWorldMatrix(true, true); const inv = new Matrix4().copy(node.matrixWorld).invert(), out = []; node.traverse(o => { if (o.isMesh) out.push({ geometry: o.geometry, material: o.material, m: new Matrix4().multiplyMatrices(inv, o.matrixWorld) }); }); return out; }
+export const at = (x, y, z, turn = 0, s = 1) => new Matrix4().compose(new Vector3(x, y, z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), turn), new Vector3(s, s, s));
+/** things that lie far apart are drawn in lots of some 120 m, so that those out of sight cost nothing */
+export function scatter(node, places, opt = {}) { const g = new Group(); if (!places.length) return g; const list = partsOf(node), heavy = list.reduce((s, p) => s + (p.geometry.index ?? p.geometry.attributes.position).count / 3, 0) * places.length > 2e4, o = places[0].elements, lots = new Map(); for (const m of places) { const e = m.elements, k = heavy ? Math.round((e[12] - o[12]) / 120) + ',' + Math.round((e[14] - o[14]) / 120) : ''; (lots.get(k) ?? lots.set(k, []).get(k)).push(m); }
+  for (const lot of lots.values()) for (const p of list) { const im = new InstancedMesh(p.geometry, p.material, lot.length); lot.forEach((m, i) => im.setMatrixAt(i, M.multiplyMatrices(m, p.m))); im.castShadow = opt.shadow !== false; im.receiveShadow = true; im.computeBoundingSphere(); g.add(im); } g.name = node.name; return g; }
+export const find = (gltf, name) => gltf.scene.getObjectByName(name) ?? (console.warn('no node', name), new Object3D());
+/** put new still scenery in the place of old; if it lies in recorded scenery (render/still.ts), only that part is recorded again */
+export function swap(old, now) { const p = old.parent; if (!p) return; p.add(now); old.removeFromParent(); now.updateMatrixWorld(true); let b = p; while (b && !b.isBundleGroup) b = b.parent; if (b) b.needsUpdate = true; }

@@ -1,0 +1,10 @@
+// Thins the carved parts: <name>.raw -> <name>.near and <name>.far (counts, positions, normals, triangles). node thin.mjs <dir> [names]
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'; import { MeshoptSimplifier as S, MeshoptEncoder as E } from 'meshoptimizer'; await S.ready; await E.ready;
+const [dir, ...only] = process.argv.slice(2), FAR = 70, NEAR = { relief: 165, console: 340, cartouche: 340, capital: 190, garland: 260, herald: 700, reclining: 2200, seated: 2200, beast: 1200, lion: 2200, city: 725, default: 725 };
+for (const f of readdirSync(dir).filter(f => f.endsWith('.raw') && (!only.length || only.includes(f.slice(0, -4))))) {
+  const b = readFileSync(`${dir}/${f}`), a = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), [nv, nt] = new Uint32Array(a, 0, 2), want = NEAR[f.slice(0, -4)] ?? NEAR.default, P = new Float32Array(a, 12, nv * 3), N = new Float32Array(a, 12 + nv * 12, nv * 3), I = new Uint32Array(a, 12 + nv * 24, nt * 3); const out = [], D = new Float32Array(P), man = ['scholar', 'cavalier', 'city', 'orator', 'ancient', 'artist'].includes(f.slice(0, -4)); if (man) for (let i = 0; i < nv; i++) { const y = P[i * 3 + 1], k = 1 + 1.6 * Math.min(1, Math.max(0, (y - 2.12) / .1)); D[i * 3] *= k; D[i * 3 + 2] *= k; D[i * 3 + 1] = Math.min(y, 2.12) + Math.max(0, y - 2.12) * 2.6; }   // heads count for more
+ 
+  for (const [ext, n] of [['near', want], ['far', Math.min(want / 3, FAR)]]) {
+    const [idx, err] = S.simplifyWithAttributes(new Uint32Array(I), D, 3, N, 3, [.25, .25, .25], null, Math.round(n) * 3, 1, f.startsWith('console') || f.startsWith('capital') ? [] : ['Prune']); const map = new Map(), ps = [], ns = [], ix = Uint32Array.from(idx, v => { let k = map.get(v); if (k === undefined) { k = map.size; map.set(v, k); ps.push(...P.subarray(v * 3, v * 3 + 3)); ns.push(...N.subarray(v * 3, v * 3 + 3)); } return k; });
+    writeFileSync(`${dir}/${f.slice(0, -4)}.${ext}`, Buffer.concat([new Uint32Array([map.size, ix.length / 3, want]), new Float32Array(ps), new Float32Array(ns), ix].map(x => Buffer.from(x.buffer)))); out.push(ix.length / 3, err.toFixed(3)); }
+  console.log(f, nt, ...out); }

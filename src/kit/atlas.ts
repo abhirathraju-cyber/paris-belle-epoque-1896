@@ -1,0 +1,28 @@
+// @ts-nocheck
+/** One large picture shared by many small ones that come and go while you ride. Pieces are written straight into the texture on the graphics chip, with their smaller copies, so that nothing else has to be sent or recorded again. */
+import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RGFormat, RGBAFormat, SRGBColorSpace, UnsignedByteType } from 'three/webgpu';
+import { GRID, LEVELS, PAD, type Raster } from './pack.ts'; import { packPieces } from '../render/squeeze.ts';
+export class Atlas {
+  tex; W; H; ch; shelves = []; top = 0; waiting = []; full = 0;
+  constructor(W, H, ch, srgb = false) { this.W = W; this.H = H; this.ch = ch; const t = this.tex = new DataTexture(null, W, H, ch === 2 ? RGFormat : RGBAFormat, UnsignedByteType); Object.assign(t, { minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, generateMipmaps: false, anisotropy: 8, needsUpdate: true }); if (srgb) t.colorSpace = SRGBColorSpace;
+    /* only a chip that cannot pack needs the whole picture in memory */ let maps = null; Object.defineProperty(t, 'mipmaps', { configurable: true, get: () => { if (!maps) { maps = []; for (let l = 0; l < LEVELS; l++) maps.push({ data: new Uint8Array((W >> l) * (H >> l) * ch), width: W >> l, height: H >> l }); this.lay({ x: 0, y: 0 }, this.corner, maps); } return maps; } });
+    this.take(GRID, GRID); const levels = []; for (let l = 0; l < LEVELS; l++) { const n = GRID >> l, d = new Uint8Array(n * n * ch); if (ch === 4) for (let i = 0; i < n * n; i++) d.set([96, 90, 80, 255], i * 4); levels.push(d); } this.corner = { W: GRID, H: GRID, levels }; /* the first corner stays empty: clean wall, or plain grey where a sign found no room */ }
+  /** the texture on the chip; packed if the chip can */
+  chip(renderer) { const B = renderer.backend; if (B.squeezes && !this.packed) { this.packed = true; Object.defineProperty(this.tex, 'mipmaps', { value: [], writable: true }); this.tex.userData.sheet = LEVELS; renderer.initTexture(this.tex); this.write(renderer, B.get(this.tex).texture, { x: 0, y: 0 }, this.corner); } return B.get(this.tex)?.texture; }
+  lay(a, r, maps) { r.levels.forEach((d, l) => { const m = maps[l], w = (r.W >> l) * this.ch; for (let j = 0; j < r.H >> l; j++) m.data.set(d.subarray(j * w, j * w + w), (((a.y >> l) + j) * m.width + (a.x >> l)) * this.ch); }); }
+  /** room for w x h pixels (whole steps of GRID) */
+  take(w, h) { let best = null, bi = 0; for (const s of this.shelves) { if (s.h < h || (s.h > h * 1.6 + GRID && this.top < this.H && !(s.free.length === 1 && s.free[0][1] === this.W))) continue; const i = s.free.findIndex(f => f[1] >= w); if (i >= 0 && (!best || s.h < best.h)) { best = s; bi = i; } }
+    if (!best) { if (this.top + h > this.H) { for (const s of this.shelves) { const i = s.h >= h ? s.free.findIndex(f => f[1] >= w) : -1; if (i >= 0) { best = s; bi = i; break; } } if (!best) { this.full++; return null; } } else { best = { y: this.top, h, free: [[0, this.W]] }; bi = 0; this.top += h; this.shelves.push(best); } }
+    /* an empty shelf that is too high is cut in two */ if (best.h > h && best.free.length === 1 && best.free[0][1] === this.W) { this.shelves.splice(this.shelves.indexOf(best) + 1, 0, { y: best.y + h, h: best.h - h, free: [[0, this.W]] }); best.h = h; }
+    const f = best.free[bi], x = f[0]; f[0] += w; f[1] -= w; if (!f[1]) best.free.splice(bi, 1); return { x, y: best.y, w, s: best }; }
+  give(a) { if (!a) return; const l = a.s.free; l.push([a.x, a.w]); l.sort((p, q) => p[0] - q[0]); for (let i = l.length - 1; i > 0; i--) if (l[i - 1][0] + l[i - 1][1] === l[i][0]) { l[i - 1][1] += l[i][1]; l.splice(i, 1); }
+    /* empty shelves next to each other become one again */ const S = this.shelves, empty = s => s.free.length === 1 && s.free[0][1] === this.W; let i = S.indexOf(a.s); if (!empty(a.s)) return; if (S[i + 1] && empty(S[i + 1])) { S[i].h += S[i + 1].h; S.splice(i + 1, 1); } if (i > 0 && empty(S[i - 1])) { S[i - 1].h += S[i].h; S.splice(i, 1); i--; } if (i === S.length - 1) { this.top = S[i].y; S.pop(); } }
+  /** place a picture; gives where its own first pixel lies */
+  put(renderer, r: Raster) { const a = this.take(r.W, r.H); if (!a) return null; const g = this.chip(renderer); if (g) this.write(renderer, g, a, r); else { /* not on the chip yet: lay it into the picture that will be sent */ this.lay(a, r, this.tex.mipmaps); this.tex.needsUpdate = true; } return { a, x: a.x + PAD, y: a.y + PAD }; }
+  /** true: pieces wait for flush(bytes), called once a frame; they always go in the order they came, so a place given back and taken again ends up right */ slow = false;
+  /** pack waiting pieces, at least one, up to so many bytes; gives how many bytes went */
+  flush(most = Infinity) { let sent = 0; const now = []; while (this.waiting.length && (!sent || sent < most)) { const w = this.waiting.shift(); now.push(w); sent += w.r.W * w.r.H * this.ch * 4 / 3; } for (let i = 0; i < now.length; i += 200) packPieces(this.D, this.g, now.slice(i, i + 200), this.ch === 2); for (const w of now) w.sent = true; return sent; }
+  /** the last piece that waits, if any: { sent } */ get last() { return this.waiting[this.waiting.length - 1] ?? null; }
+  write(renderer, g, a, r) { const D = renderer.backend.device; if (this.packed) { this.D = D; this.g = g; /* all pieces of one moment together, or as many as a frame can carry */ if (!this.waiting.length) queueMicrotask(() => { if (!this.slow) this.flush(); }); this.waiting.push({ x: a.x, y: a.y, r }); return; }
+    r.levels.forEach((d, l) => D.queue.writeTexture({ texture: g, mipLevel: l, origin: [a.x >> l, a.y >> l] }, d, { bytesPerRow: (r.W >> l) * this.ch }, [r.W >> l, r.H >> l])); }
+}

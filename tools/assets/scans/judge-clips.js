@@ -1,0 +1,7 @@
+// tools/assets/scans/judge-clips.js: a walk in steps, and one frame of each clip, for the scanned man
+const cam = async (e, t, f) => page.evaluate(([e, t, f]) => { const c = __p.camera; c.position.set(...e); c.fov = f; c.updateProjectionMatrix(); c.lookAt(...t); }, [e, t, f]), clip = { x: 480, y: 0, width: 640, height: 900 };
+await cam([-50, 1.25, 6.8], [-50, .9, 2], 24); await page.evaluate(() => window.__k.forEach(a => a.group.position.y = -50)); const set = (c, u, r) => page.evaluate(([c, u, r]) => { const m = window.__m; m.group.rotation.y = r; m.at(c, u); }, [c, u, r]); let n = 0;
+const go = async (c, u, r, d) => { await set(c, u, r); await wait(350); await page.screenshot({ path: `artifacts/scans/${d}${String(n++).padStart(2, '0')}_${c}.jpg`, type: 'jpeg', quality: 88, clip }); };
+for (let i = 0; i < 8; i++) await go('walk_man', i / 8, 2.1, 'w');
+for (const [c, u, r] of [['idle_a', .3, 3.1], ['idle_a', .3, 0], ['idle_b', .4, .4], ['idle_c', .4, 3.1], ['stand_hip', .4, 3.1], ['stand_pocket', .4, 2.8], ['stand_folded', .4, 3.1], ['talk', .3, 2.8], ['stroll', .3, .5], ['walk_old', .3, 2], ['push_cart', .3, 1.2], ['read_paper', .3, 2.9], ['sit_idle', .3, 2.4], ['drive_cab', .3, 2.4]]) await go(c, u, r, 'x');
+await page.evaluate(() => window.__k.forEach(a => a.group.position.y = 0)); return page.evaluate(async () => { const { load } = await import('/src/world/files.ts'); return (await load('people-clips')).animations.map(c => c.name).join(' '); });

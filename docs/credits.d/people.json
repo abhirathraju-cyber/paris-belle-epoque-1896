@@ -1,0 +1,44 @@
+[
+ {
+  "item": "MakeHuman base mesh hm08, shape targets, skin weights, eye fit and eye textures",
+  "author": "MakeHuman team",
+  "licence": "CC0 1.0",
+  "url": "https://github.com/makehumancommunity/mpfb2",
+  "use": "bodies, faces and eyes of all people"
+ },
+ {
+  "item": "MakeHuman system assets: young, middle-aged and old male and female skins",
+  "author": "MakeHuman team",
+  "licence": "CC0 1.0",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+  "use": "source photographs for the people-skin texture set"
+ },
+ {
+  "item": "Old Eurasian male skin (skins02 pack)",
+  "author": "onlytheghosts",
+  "licence": "CC0 1.0",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+  "use": "blended into the men's skin"
+ },
+ {
+  "item": "Ankle boots, male and female (shoes01 pack)",
+  "author": "toigo",
+  "licence": "CC0 1.0",
+  "url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+  "use": "boots of all people"
+ },
+ {
+  "item": "The 100STYLE Dataset",
+  "author": "Ian Mason",
+  "licence": "CC BY 4.0",
+  "url": "https://zenodo.org/records/8127870",
+  "use": "motion capture, retargeted and cleaned, for the walks and two of the standing clips"
+ },
+ {
+  "item": "HSRD-100 human scans: HSR0040-Body-023 (LOD0, LOD1), HSR0040-Body-086 (LOD1), HSR0023-Body-017, HSR0027-Body-053 and HSR0028-Body-058 (LOD0, LOD1)",
+  "author": "Digital Reality Lab",
+  "licence": "CC BY 4.0",
+  "url": "https://huggingface.co/datasets/digitalrealitylab/HSRD-100",
+  "use": "shape, colour and fine skin of the near men and women (near-*): each head is a blend of these scans with a generic head, changed again so that it is a likeness of nobody; hands from one scan; hair, beards and clothes are ours"
+ }
+]

@@ -1,0 +1,6 @@
+// npx tsx tools/assets/rooms/haggle.test.ts : every price ends in a sale or in the seller's last word, never below her floor, never above what she asked
+import { answer, begin, callBack } from '../../../src/game/rooms/haggle.ts'; import { DEALER } from '../../../src/game/prices.ts';
+let n = 0; const bad = (m: string) => { console.error('WRONG', m); process.exitCode = 1; };
+const run = (ask: number, floor: number, show = '') => { let s = begin(ask), said = [ask], k = 0; for (;;) { if (s.price % 5 || s.price < floor || s.price > ask) bad(`${ask}/${floor}: price ${s.price}`); if (s.offer === null) { said.push(callBack(s, floor) ?? s.price); break; } if (s.offer >= s.price) bad(`${ask}/${floor}: offer ${s.offer} not under ${s.price}`); const a = answer(s, floor); if ('sold' in a) { if (a.sold < floor) bad('sold under the floor'); said.push(-a.sold); break; } if (a.price >= s.price) bad(`${ask}/${floor}: she does not give way`); s = a; said.push(s.price); if (++k > 4) { bad('no end'); break; } } n++; if (show) console.log(show, said.join(' ')); };
+for (let ask = 15; ask <= 500; ask += 5) for (let f = 10; f < ask; f += 5) run(ask, f);
+for (const k in DEALER) run((DEALER as any)[k].c, (DEALER as any)[k].least, k); console.log(n, 'bargains');

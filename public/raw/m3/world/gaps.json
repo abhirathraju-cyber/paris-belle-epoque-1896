@@ -1,0 +1,894 @@
+[
+ {
+  "id": "a1-rosiers",
+  "name": "Rue Pavée, Rue des Rosiers and the lanes round it, back by the Rue des Francs-Bourgeois",
+  "gzip": 100095,
+  "metres": 2042,
+  "houses": 657,
+  "onWay": 214,
+  "status": {
+   "kept": [
+    599,
+    189
+   ],
+   "lowered": [
+    0,
+    0
+   ],
+   "replaced": [
+    58,
+    25
+   ],
+   "restored": [
+    0,
+    0
+   ]
+  },
+  "frontMetres": 3846,
+  "noStreet": 0,
+  "lowConf": 25,
+  "undated": 9,
+  "bareWalls": 205,
+  "wallsOnOpenGround": 0,
+  "withYardRing": 21,
+  "yardHa": 2.22,
+  "waterHa": 0,
+  "lowQuayHa": 0,
+  "steepest": 1.42,
+  "ground": [
+   -2.21,
+   -0.43
+  ],
+  "unevenPlots": 0,
+  "kerbs": 38,
+  "big": [
+   {
+    "id": "750012982",
+    "front": 30,
+    "eave": 15.97,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -556,
+     -479
+    ]
+   },
+   {
+    "id": "750101735",
+    "front": 26,
+    "eave": 14.99,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -589,
+     -513
+    ]
+   },
+   {
+    "id": "750123180",
+    "front": 43,
+    "eave": 8.82,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -769,
+     -558
+    ]
+   },
+   {
+    "id": "750102776",
+    "front": 26,
+    "eave": 14.58,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -654,
+     -326
+    ]
+   },
+   {
+    "id": "750049274",
+    "front": 30,
+    "eave": 16.38,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -536,
+     -479
+    ]
+   },
+   {
+    "id": "750053373",
+    "front": 37,
+    "eave": 18.18,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -790,
+     -544
+    ]
+   },
+   {
+    "id": "750112466",
+    "front": 27,
+    "eave": 8.37,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -637,
+     -554
+    ]
+   },
+   {
+    "id": "750030814",
+    "front": 35,
+    "eave": 13.76,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -718,
+     -556
+    ]
+   },
+   {
+    "id": "750072075",
+    "front": 43,
+    "eave": 18.12,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -521,
+     -428
+    ]
+   },
+   {
+    "id": "750091808",
+    "front": 29,
+    "eave": 20.03,
+    "status": "kept",
+    "year": 1870,
+    "at": [
+     -637,
+     -269
+    ]
+   },
+   {
+    "id": "750006052",
+    "front": 32,
+    "eave": 17.67,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -788,
+     -620
+    ]
+   },
+   {
+    "id": "750090041",
+    "front": 32,
+    "eave": 7.33,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -508,
+     -450
+    ]
+   },
+   {
+    "id": "750058730",
+    "front": 31,
+    "eave": 15.82,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -631,
+     -352
+    ]
+   },
+   {
+    "id": "750062643",
+    "front": 24,
+    "eave": 19.41,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -693,
+     -552
+    ]
+   },
+   {
+    "id": "750105985",
+    "front": 46,
+    "eave": 13.33,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -476,
+     -466
+    ]
+   },
+   {
+    "id": "750017012",
+    "front": 29,
+    "eave": 13.53,
+    "status": "kept",
+    "year": 1600,
+    "at": [
+     -607,
+     -478
+    ]
+   }
+  ],
+  "since1890": [
+   {
+    "id": "750011944",
+    "year": 1890,
+    "at": [
+     -570,
+     -270
+    ]
+   },
+   {
+    "id": "750126289",
+    "year": 1895,
+    "at": [
+     -572,
+     -422
+    ]
+   },
+   {
+    "id": "750074072",
+    "year": 1890,
+    "at": [
+     -569,
+     -464
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a2-rivoli",
+  "name": "Rue de Rivoli from Saint-Paul to the Hôtel de Ville, its square and the Bazar",
+  "gzip": 82459,
+  "metres": 1632,
+  "houses": 315,
+  "onWay": 85,
+  "status": {
+   "kept": [
+    224,
+    63
+   ],
+   "lowered": [
+    1,
+    1
+   ],
+   "replaced": [
+    39,
+    8
+   ],
+   "restored": [
+    51,
+    13
+   ]
+  },
+  "frontMetres": 2154,
+  "noStreet": 0,
+  "lowConf": 21,
+  "undated": 2,
+  "bareWalls": 71,
+  "wallsOnOpenGround": 1,
+  "withYardRing": 11,
+  "yardHa": 0.95,
+  "waterHa": 0.1,
+  "lowQuayHa": 0.11,
+  "steepest": 7.03,
+  "ground": [
+   -2.7,
+   0.21
+  ],
+  "unevenPlots": 3,
+  "kerbs": 46,
+  "big": [
+   {
+    "id": "750000849",
+    "front": 70,
+    "eave": 20.73,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -1347,
+     -460
+    ]
+   },
+   {
+    "id": "750087017",
+    "front": 84,
+    "eave": 24.53,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -1163,
+     -482
+    ]
+   },
+   {
+    "id": "750104985",
+    "front": 26,
+    "eave": 21.84,
+    "status": "kept",
+    "year": 1789,
+    "at": [
+     -788,
+     -248
+    ]
+   },
+   {
+    "id": "750093518",
+    "front": 33,
+    "eave": 10.53,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -961,
+     -336
+    ]
+   },
+   {
+    "id": "750025617",
+    "front": 54,
+    "eave": 10.53,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -1373,
+     -393
+    ]
+   },
+   {
+    "id": "750032309",
+    "front": 60,
+    "eave": 18.53,
+    "status": "kept",
+    "year": 1860,
+    "at": [
+     -1080,
+     -359
+    ]
+   },
+   {
+    "id": "750020999",
+    "front": 60,
+    "eave": 19.82,
+    "status": "kept",
+    "year": 1860,
+    "at": [
+     -1146,
+     -256
+    ]
+   },
+   {
+    "id": "750083735",
+    "front": 25,
+    "eave": 19.41,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -1366,
+     -361
+    ]
+   },
+   {
+    "id": "750119295",
+    "front": 25,
+    "eave": 20.28,
+    "status": "kept",
+    "year": 1860,
+    "at": [
+     -1252,
+     -495
+    ]
+   },
+   {
+    "id": "750009431",
+    "front": 37,
+    "eave": 17.22,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -1223,
+     -500
+    ]
+   },
+   {
+    "id": "750055301",
+    "front": 24,
+    "eave": 15.82,
+    "status": "lowered",
+    "year": null,
+    "at": [
+     -1305,
+     -523
+    ]
+   }
+  ],
+  "since1890": [
+   {
+    "id": "750108021",
+    "year": 1890,
+    "at": [
+     -1055,
+     -427
+    ]
+   },
+   {
+    "id": "750002252",
+    "year": 1890,
+    "at": [
+     -1318,
+     -479
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a3-quais",
+  "name": "The quays from the Pont d'Arcole to the Pont Sully, with the lower quays",
+  "gzip": 43060,
+  "metres": 1714,
+  "houses": 240,
+  "onWay": 84,
+  "status": {
+   "kept": [
+    63,
+    20
+   ],
+   "lowered": [
+    0,
+    0
+   ],
+   "replaced": [
+    10,
+    4
+   ],
+   "restored": [
+    167,
+    60
+   ]
+  },
+  "frontMetres": 920,
+  "noStreet": 0,
+  "lowConf": 64,
+  "undated": 1,
+  "bareWalls": 56,
+  "wallsOnOpenGround": 0,
+  "withYardRing": 3,
+  "yardHa": 0.77,
+  "waterHa": 2.28,
+  "lowQuayHa": 1.12,
+  "steepest": 3.52,
+  "ground": [
+   -2.96,
+   -0.05
+  ],
+  "unevenPlots": 0,
+  "kerbs": 27,
+  "big": [
+   {
+    "id": "750017725",
+    "front": 25,
+    "eave": 12.19,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -526,
+     139
+    ]
+   },
+   {
+    "id": "750078595",
+    "front": 58,
+    "eave": 10.25,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -578,
+     66
+    ]
+   }
+  ],
+  "since1890": [
+   {
+    "id": "750000819",
+    "year": 1890,
+    "at": [
+     -557,
+     120
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a4-arsenal",
+  "name": "Boulevard Henri IV and the Arsenal basin, back to the Bastille",
+  "gzip": 52981,
+  "metres": 2604,
+  "houses": 247,
+  "onWay": 74,
+  "status": {
+   "kept": [
+    136,
+    30
+   ],
+   "lowered": [
+    2,
+    2
+   ],
+   "replaced": [
+    109,
+    42
+   ],
+   "restored": [
+    0,
+    0
+   ]
+  },
+  "frontMetres": 1956,
+  "noStreet": 0,
+  "lowConf": 42,
+  "undated": 11,
+  "bareWalls": 93,
+  "wallsOnOpenGround": 0,
+  "withYardRing": 7,
+  "yardHa": 1.89,
+  "waterHa": 1.1,
+  "lowQuayHa": 2.07,
+  "steepest": 3.87,
+  "ground": [
+   -2.33,
+   1.45
+  ],
+  "unevenPlots": 0,
+  "kerbs": 32,
+  "big": [
+   {
+    "id": "750097678",
+    "front": 27,
+    "eave": 17.83,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -383,
+     197
+    ]
+   },
+   {
+    "id": "750049178",
+    "front": 29,
+    "eave": 19.05,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -262,
+     143
+    ]
+   },
+   {
+    "id": "750051393",
+    "front": 33,
+    "eave": 10.83,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     10,
+     317
+    ]
+   },
+   {
+    "id": "750001735",
+    "front": 25,
+    "eave": 19.41,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -60,
+     449
+    ]
+   },
+   {
+    "id": "750077000",
+    "front": 42,
+    "eave": 22.59,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -325,
+     170
+    ]
+   },
+   {
+    "id": "750104558",
+    "front": 126,
+    "eave": 10.53,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -189,
+     345
+    ]
+   },
+   {
+    "id": "750126411",
+    "front": 26,
+    "eave": 18.8,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -434,
+     170
+    ]
+   },
+   {
+    "id": "750110683",
+    "front": 24,
+    "eave": 16.72,
+    "status": "kept",
+    "year": 1875,
+    "at": [
+     -535,
+     388
+    ]
+   },
+   {
+    "id": "750105047",
+    "front": 27,
+    "eave": 19.41,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -139,
+     711
+    ]
+   },
+   {
+    "id": "750008498",
+    "front": 57,
+    "eave": 19.2,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -403,
+     505
+    ]
+   },
+   {
+    "id": "750100690",
+    "front": 24,
+    "eave": 25.66,
+    "status": "kept",
+    "year": 1860,
+    "at": [
+     -34,
+     378
+    ]
+   },
+   {
+    "id": "750003868",
+    "front": 25,
+    "eave": 19.02,
+    "status": "kept",
+    "year": 1878,
+    "at": [
+     -319,
+     112
+    ]
+   },
+   {
+    "id": "750102860",
+    "front": 39,
+    "eave": 10.53,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -405,
+     140
+    ]
+   },
+   {
+    "id": "750090946",
+    "front": 26,
+    "eave": 18.24,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -119,
+     653
+    ]
+   },
+   {
+    "id": "750101797",
+    "front": 25,
+    "eave": 21.83,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -549,
+     344
+    ]
+   },
+   {
+    "id": "750023433",
+    "front": 59,
+    "eave": 10.53,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -77,
+     553
+    ]
+   },
+   {
+    "id": "750099370",
+    "front": 30,
+    "eave": 17.82,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -173,
+     261
+    ]
+   }
+  ],
+  "since1890": [
+   {
+    "id": "750070875",
+    "year": 1895,
+    "at": [
+     -263,
+     587
+    ]
+   },
+   {
+    "id": "750004247",
+    "year": 1890,
+    "at": [
+     -61,
+     470
+    ]
+   },
+   {
+    "id": "750126168",
+    "year": 1896,
+    "at": [
+     -127,
+     675
+    ]
+   },
+   {
+    "id": "750044601",
+    "year": 1891,
+    "at": [
+     -248,
+     542
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a5-saint-paul",
+  "name": "The village of Saint-Paul and Saint-Gervais: Hôtel de Sens, Rue Geoffroy-l'Asnier, Rue de l'Hôtel-de-Ville",
+  "gzip": 54552,
+  "metres": 2190,
+  "houses": 268,
+  "onWay": 131,
+  "status": {
+   "kept": [
+    146,
+    62
+   ],
+   "lowered": [
+    0,
+    0
+   ],
+   "replaced": [
+    14,
+    10
+   ],
+   "restored": [
+    108,
+    59
+   ]
+  },
+  "frontMetres": 1813,
+  "noStreet": 0,
+  "lowConf": 69,
+  "undated": 0,
+  "bareWalls": 86,
+  "wallsOnOpenGround": 0,
+  "withYardRing": 5,
+  "yardHa": 3.06,
+  "waterHa": 0.03,
+  "lowQuayHa": 0.24,
+  "steepest": 4.85,
+  "ground": [
+   -2.81,
+   0.5
+  ],
+  "unevenPlots": 1,
+  "kerbs": 38,
+  "big": [
+   {
+    "id": "750086539",
+    "front": 42,
+    "eave": 16.95,
+    "status": "kept",
+    "year": null,
+    "at": [
+     -641,
+     -137
+    ]
+   },
+   {
+    "id": "750017863",
+    "front": 28,
+    "eave": 16.03,
+    "status": "kept",
+    "year": 1890,
+    "at": [
+     -644,
+     -113
+    ]
+   },
+   {
+    "id": "750107785",
+    "front": 35,
+    "eave": 15.42,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -780,
+     -150
+    ]
+   },
+   {
+    "id": "750074714",
+    "front": 55,
+    "eave": 17.3,
+    "status": "kept",
+    "year": 1890,
+    "at": [
+     -679,
+     -88
+    ]
+   },
+   {
+    "id": "750059412",
+    "front": 27,
+    "eave": 15.8,
+    "status": "replaced",
+    "year": null,
+    "at": [
+     -755,
+     -180
+    ]
+   }
+  ],
+  "since1890": [
+   {
+    "id": "750017863",
+    "year": 1890,
+    "at": [
+     -644,
+     -113
+    ]
+   },
+   {
+    "id": "750074714",
+    "year": 1890,
+    "at": [
+     -679,
+     -88
+    ]
+   }
+  ]
+ }
+]

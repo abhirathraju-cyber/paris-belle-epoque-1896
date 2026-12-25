@@ -1,0 +1,16 @@
+// @ts-nocheck
+/** Kit viewer: /facade.html?set=street|corner|<type>&seed=1&lod=0&t=13&cam=x,y,z,tx,ty,tz&fov=45 . Scripted through window.F (see docs/FACADE.md). */
+import { BufferAttribute, DoubleSide, Mesh, PlaneGeometry } from 'three/webgpu';
+import { QUALITY, makeStage } from '../../src/render/stage.ts'; import { WEATHER } from '../../src/render/atmosphere.ts'; import { loadSets, material } from '../../src/render/materials.ts';
+import { building } from '../../src/kit/index.ts'; import { toThree } from '../../src/kit/three.ts';
+const P = new URLSearchParams(location.search), num = (k, d) => (P.has(k) ? +P.get(k) : d); await loadSets(); const S = await makeStage(QUALITY.high, { dpr: 1 });
+
+const ground = new PlaneGeometry(500, 500); { const u = ground.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 500, u.getY(i) * 500); ground.setAttribute('color', new BufferAttribute(new Uint8Array(u.count * 4).fill(235), 4, true)); ground.rotateX(-Math.PI / 2); } const G = new Mesh(ground, material('setts')); G.receiveShadow = true; S.scene.add(G);
+let group = null, built = [];
+const row = (seed, lod) => { const T = ['old', 'haussmann', 'restoration', 'stone18', 'old', 'late', 'old', 'restoration'], W = [6.4, 15, 9.5, 14, 5.2, 13, 7.2, 10], out = []; let x = -30; T.forEach((type, i) => { const w = W[i]; out.push({ spec: { poly: [[x, 0], [x + w, 0], [x + w, -13], [x, -13]], edges: [{ kind: 'street', plate: i === 1 ? 'RUE SAINT-ANTOINE' : undefined }, { kind: 'party' }, { kind: 'yard' }, { kind: 'party', advert: i ? undefined : 'CHOCOLAT\nVAUTRIN' }], type }, seed: seed * 100 + i, lod }); x += w + 0.02; }); return out; };
+const load = async () => { const set = P.get('set') ?? 'street', seed = num('seed', 1), lod = num('lod', 0); let l; if (set === 'street') l = row(seed, lod); else if (set === 'corner') { const m = await import('../../src/world/corner.ts'); l = m.cornerBuildings(); } else l = [{ spec: { poly: [[-7, 0], [7, 0], [7, -12], [-7, -12]], edges: [{ kind: 'street' }, { kind: 'party' }, { kind: 'yard' }, { kind: 'party' }], type: set }, seed, lod }]; return P.has('lod') ? l.map((q) => ({ ...q, lod })) : l; };
+const make = async () => { const t0 = performance.now(), l = await load(); built = l.map((q) => building(q.spec, q.seed, q.lod)); if (group) S.scene.remove(group); group = toThree(built, { material, window: material('window') }); S.scene.add(group); return { ms: Math.round(performance.now() - t0), tris: built.reduce((s, b) => s + b.triangles, 0), draws: group.children.length, n: built.length }; };
+const info = await make(); const cam = (a, fov) => { S.camera.position.set(a[0], a[1], a[2]); S.camera.lookAt(a[3], a[4], a[5]); if (fov) S.camera.fov = fov; S.camera.updateProjectionMatrix(); };
+cam((P.get('cam') ?? '-4,1.7,20,-4,8,0').split(',').map(Number), num('fov', 55)); S.addProbes([0, 11, 6], [90, 24, 30], [16, 6, 8]);
+S.setTime(num('t', 13), WEATHER[P.get('w') ?? 'broken'] ?? WEATHER.broken); await S.texturesReady(); S.setTime(S.state.t); try { await S.bake(1); } catch (e) { console.warn('bake', e.message); }
+let n = 0; S.fast = true; S.renderer.setAnimationLoop(() => { S.pipe.render(); if (n++ % 6 === 0) S.pipe.meter(); S.adapt(1); }); window.F = { S, info, cam, make, frames: () => n, WEATHER, built: () => built, ready: true };

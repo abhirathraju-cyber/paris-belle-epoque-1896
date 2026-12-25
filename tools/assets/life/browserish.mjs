@@ -1,0 +1,4 @@
+// as much of a browser as the city's tables ask for
+const ctx = new Proxy({}, { get: (_, k) => k === 'getImageData' || k === 'createImageData' ? (a, b, w, h) => ({ data: new Uint8ClampedArray(4 * (w ?? 1) * (h ?? 1)) }) : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: () => true });
+globalThis.location = { search: process.env.Q ?? '', href: 'http://x/', hostname: 'localhost' }; class C { constructor(w, h) { this.width = w; this.height = h; this.style = {}; } getContext() { return ctx; } } globalThis.OffscreenCanvas = C;
+globalThis.document = { createElement: () => new C(1, 1), addEventListener() {} }; globalThis.window = globalThis; globalThis.addEventListener ??= () => {}; globalThis.Worker = class { postMessage() {} addEventListener() {} terminate() {} };

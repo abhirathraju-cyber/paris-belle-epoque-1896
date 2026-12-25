@@ -1,0 +1,6 @@
+/** Opening hours of shops, for the houses' blinds and for the goods and shutters before them (world/pavement.ts). Hours are inferred: more than half of the small shops keep their gas burning until half past nine, ten or eleven, with the owner behind the counter. Pure. */
+export const open = (trade: string, n: number): [number, number] => trade === 'bakery' ? [5.6 + n * .4, 20.2 + n * .5] : trade === 'wine' ? [5.8 + n * .6, 23.4 + n * .8] : trade === 'tobacco' ? [6 + n * .5, 21.5 + n] : /grocer|butcher/.test(trade) ? [6.1 + n * .6, 20.4 + n * .9] : trade === 'chemist' ? [6.8 + n * .15, 21.5 + n * .7] : [6.4 + n * .5, n < .35 ? 19.8 + n * 2 : 21.4 + (n - .35) * 2.6];
+/** a run of numbers that belongs to the shop at this place; its third is the n of open() */
+export const lots = (x: number, z: number) => { let s = 1 + Math.floor(Math.abs(x * 917 + z * 3571)) % 2147480000; return () => { s = s * 16807 % 2147483647; return s / 2147483647; }; };
+/** when the blind before a shop is rolled up in the evening; 99 = it stays out (cafés and wine shops) */
+export const rollUp = (trade: string, x: number, z: number) => { if (trade === 'cafe' || trade === 'wine') return 99; const r = lots(x, z); r(); r(); return open(trade, r())[1] - .12; };

@@ -1,0 +1,11 @@
+// @ts-nocheck
+/** What stands on the pavement stops people and bicycles: one circle, or some in a row, for every single thing, worked out from where it was put and how big its model is. So no barrel can stand there that one walks through. */
+const D = (r, ...z) => ({ r, z: z.length ? z : [0], x: 0 }), X = (r, x) => ({ r, x });
+/** radius; along the thing's own z, or to both sides along x (metres, measured from the models) */
+const SIZE = { barrel: D(.35), barrel_small: D(.22), crate: X(.23, .1), basket_cabbage: D(.29), basket_carrots: D(.3), basket_cherries: D(.26), basket_linen: D(.3), asparagus: D(.18, -.1), sack: D(.27), bucket: D(.15), table_round: D(.3), table_square: X(.3, .22), table_wood: X(.31, .21), chair_bent: D(.24), chair_iron: D(.23), stool_straw: D(.18), milk_can: D(.13) };
+const CART = D(.58, .35, -.35, -1, -1.5);
+/** what is wider than deep, or long: circles at [x, z] */ const Q = (r, ...at) => ({ r, at }), LONG = [.5, -.25, -1, -1.75], BIG = { stall: Q(.5, [-.7, 0], [0, 0], [.7, 0]), trestle: Q(.32, [-.95, 0], [-.32, 0], [.32, 0], [.95, 0]), setts: Q(.42, [-.95, 0], [-.3, 0], [.35, 0], [1, 0]), heap: Q(.62, [-.45, 0], [.45, 0], [0, 0]), wagon: Q(.8, ...LONG.map(z => [0, z])), cart: Q(.8, ...LONG.map(z => [0, z]), [0, -2.8]) };
+/** goods: by kind, the places (Matrix4, perhaps with hours h); y: the ground. Only what stands low counts, not what lies on a table or a cart */
+export function footing(goods, y) { const o = [], add = (m, r, a, b) => { const e = m.elements, c = { x: e[12] + e[0] * a + e[8] * b, z: e[14] + e[2] * a + e[10] * b, r }; if (m.h) c.h = m.h; o.push(c); };
+  for (const k in goods) { const s = /^handcart/.test(k) ? CART : SIZE[k] ?? BIG[k.replace(/\d$|Barrels$|Furniture$/, '')]; if (!s) continue; for (const m of goods[k]) { const e = m.elements, up = e[13] - y(e[12], e[14]), lies = Math.abs(e[5]) < .5; if (up > .5 || up < -.5) continue; if (lies) { /* a cask on its side: along its own y */ const l = Math.hypot(e[4], e[6]) || 1; for (const t of [.12, .44, .76]) { const c = { x: e[12] + e[4] / l * t, z: e[14] + e[6] / l * t, r: .33 }; if (m.h) c.h = m.h; o.push(c); } continue; } if (s.at) for (const [a, b] of s.at) add(m, s.r, a, b); else if (s.x) for (const a of [-s.x, s.x]) add(m, s.r, a, 0); else for (const b of s.z) add(m, s.r, 0, b); } }
+  return o; }

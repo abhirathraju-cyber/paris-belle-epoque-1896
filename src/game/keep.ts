@@ -1,0 +1,3 @@
+/** What the player has done, kept in the browser. If storage is blocked the game goes on and forgets. With ?fresh nothing is read and nothing is written over. */
+const fresh = typeof location !== 'undefined' && new URLSearchParams(location.search).has('fresh');
+export function keep<T>(name: string, none: T): { value: T; /** false if it could not be kept */ save(): boolean } { const key = 'paris-1896-' + name; let value = none; if (!fresh) try { const v = JSON.parse(localStorage.getItem(key) ?? 'null'); if (v !== null) value = v; } catch { /* blocked or broken */ } return { value, save() { if (fresh) return true; try { localStorage.setItem(key, JSON.stringify(this.value)); return true; } catch { /* blocked or full */ return false; } } }; }

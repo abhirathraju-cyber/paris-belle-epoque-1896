@@ -1,0 +1,38 @@
+/** Who works where, for the ear (M3, not in the public build). The Rue des Rosiers is set by hand; Rue Pavée, Rue Vieille-du-Temple and Rue des Francs-Bourgeois are read from the lists of their fronts (src/world/areas), so a trade that moves takes its noise along.
+ *  That a trade was in a house is as sure as those lists say, mostly invented; what it sounds like and its hours are ours. */
+import { area } from '../world/areas/city.ts'; import { PAVEE_EAST, PAVEE_WEST, type Front } from '../world/areas/rosiers.ts'; import { EAST, WEST } from '../world/areas/vieille-du-temple.ts'; import { NORTH, SOUTH } from '../world/areas/francs-bourgeois.ts';
+export type Hours = [number, number][]; export type Kind = 'sewing' | 'press' | 'clocks' | 'tin' | 'smith' | 'cartwright' | 'joiner' | 'cobbler' | 'iron' | 'carpet' | 'canary' | 'hens' | 'glasses' | 'billiards' | 'bottles' | 'porters' | 'coal' | 'shop';
+export type Site = { k: Kind; x: number; y: number; z: number; h: Hours };
+const WORK: Hours = [[7, 12], [13, 19]], day = (a: number, b: number): Hours => [[a, b]];
+const old: [Kind, number, number, number, Hours][] = [
+  ['sewing', -667.6, 4.6, -424, [[7, 12], [13, 20]]], ['sewing', -697.1, 7.6, -447.3, [[7, 12.1], [13, 21]]], ['sewing', -697.6, 4.4, -437.3, [[7.5, 12], [13, 19.5]]], ['sewing', -740.8, 7.4, -481.8, [[7, 12], [13, 20.5]]], ['sewing', -757, 10.5, -493.9, [[7, 12], [13, 21]]], ['sewing', -769.9, 4.5, -496.1, [[8, 12], [13, 19.5]]],
+  ['tin', -613.2, 1.2, -381.1, [[7, 12], [13, 18.5]]], ['tin', -720.3, 1.2, -452.1, [[6.8, 12], [13, 18.8]]], ['tin', -797.9, 1.2, -519.3, [[7, 12], [13, 18.5]]], ['cobbler', -656, 1.2, -401, [[7, 12], [13, 19.5]]], ['cobbler', -719.2, 1.2, -460, [[7, 12], [13, 20]]],
+  ['carpet', -655.6, 7.5, -414.6, [[7.5, 9.8]]], ['carpet', -735, 10.5, -467, [[8, 10.5]]], ['carpet', -786, 7.5, -505, [[7.2, 9.4]]], ['canary', -714, 7.6, -460.6, [[5.5, 19.5]]], ['canary', -684, 4.6, -427, [[6, 19]]], ['canary', -778, 7.5, -512, [[6, 19.5]]],
+];
+/** the board over the shop -> what one hears of it. The first that fits counts; a dealer in furniture or cloth makes no noise but his door's */
+const BOARD: [RegExp, Kind, number, Hours][] = [[/CASQUETTES|TAILLEUR|CHAPELLERIE/, 'sewing', 1, [[7, 12], [13, 20]]], [/CORDONNERIE/, 'cobbler', 0, [[7, 12], [13, 19.5]]], [/FERBLANTIER/, 'tin', 0, WORK], [/SERRURERIE|OUTILS|CYCLES/, 'smith', 0, WORK], [/VOITURES/, 'cartwright', 0, WORK], [/EBENISTERIE/, 'joiner', 0, WORK],
+  [/BLANCHISSERIE/, 'iron', 0, [[7, 12], [13, 20]]], [/HORLOGERIE/, 'clocks', 0, day(0, 24)], [/BILLARD/, 'billiards', 0, day(11, 24)], [/CHARBONS/, 'coal', 0, [[6, 9.5], [14, 16]]], [/MESSAGERIES/, 'porters', 0, WORK], [/^CAFE|^VINS|COMPTOIR/, 'glasses', 0, day(6, 24)], [/BOULANG|PATISS|CREMERIE|EPICERIE|PHARMACIE|TABAC|MERCERIE|CHARCUT|PAPETERIE/, 'shop', 0, day(7, 20.5)]];
+/** heard through a gate, by house: written in the notes of the lists, or in a picture */
+const YARD: Record<string, [Kind, number, Hours][]> = { /* pleating by machine, 47 Rue Vieille-du-Temple */ '750117544': [['press', 3.5, WORK]], /* workshops at the end of the court, no. 15 */ '750121377': [['joiner', 1.5, WORK], ['smith', 1.5, WORK]], /* bronzes and chandeliers, 26 Rue des Francs-Bourgeois */ '750075929': [['smith', 1.5, WORK], ['tin', 4.5, WORK]], /* mineral waters, no. 28 */ '750112466': [['bottles', 1.2, WORK]],
+  /* the blind alley of no. 38: carts, washing, hens (Seeberger, 1905) */ '750116034': [['hens', .4, day(5, 19.7)]], /* barrows in the yard of 8 Rue Pavée */ '750056362': [['hens', .4, day(5, 19.7)], ['porters', .6, WORK]] };
+const NEED: Record<string, number> = { shop: 2.6, cafe: 3, door: 1.1, porte: 2.6, window: 1.3, blank: 1, arch: 3.4 };
+type Edge = { a: number[]; b: number[]; n: number[]; len: number; street?: string };
+const read = (street: string, list: Front[]): Site[] => list.flatMap(f => {
+  const b = area?.buildings.find((q: any) => q.id === f.id), edges: Edge[] = (b?.fronts ?? []).filter((e: Edge) => e.street === street && e.len > 1); if (!edges.length) return [];
+  /* the units run from left to right as one looks at the house */ const n = edges.reduce((p, q) => q.len > p.len ? q : p).n, along = (p: number[]) => p[0] * n[1] - p[1] * n[0], line = edges.map(e => along(e.a) < along(e.b) ? [e.a, e.b, e] : [e.b, e.a, e]).sort((p: any, q: any) => along(p[0]) - along(q[0])) as [number[], number[], Edge][], L = edges.reduce((s, e) => s + e.len, 0);
+  const at = (k: number, y: number): [number, number, number] => { let s = k * L; for (const [a, c, e] of line) { if (s <= e.len || e === line[line.length - 1][2]) { const t = Math.min(1, s / e.len); return [a[0] + (c[0] - a[0]) * t + e.n[0] * .3, y, a[1] + (c[1] - a[1]) * t + e.n[1] * .3]; } s -= e.len; } return [line[0][0][0], y, line[0][0][1]]; };
+  const total = f.units.reduce((s, u) => s + NEED[u.kind], 0), out: Site[] = []; let s = 0; const put = (k: Kind, w: number, y: number, h: Hours) => { const [x, yy, z] = at(w, y); out.push({ k, x, y: yy, z, h }); };
+  f.units.forEach((u, i) => { const mid = (s + NEED[u.kind] / 2) / total; s += NEED[u.kind]; const name = u.name ?? '', row = u.kind === 'shop' || u.kind === 'cafe' ? BOARD.find(([re]) => re.test(name)) : null; if (row) put(row[1], mid, row[2] ? Math.min(b.eave - 2, 4.6 + 3 * ((+f.id + i) % 3)) : 1.3, row[3]); });
+  const gate = f.units.findIndex(u => u.kind === 'arch' || u.kind === 'porte'), mid = gate < 0 ? .5 : (f.units.slice(0, gate).reduce((q, u) => q + NEED[u.kind], 0) + NEED[f.units[gate].kind] / 2) / total; for (const [k, y, h] of YARD[f.id] ?? []) put(k, mid, y, h); return out; });
+export const SITES: Site[] = [...old.map(([k, x, y, z, h]) => ({ k, x, y, z, h })), ...read('Rue Pavée', [...PAVEE_EAST, ...PAVEE_WEST]), ...read('Rue Vieille du Temple', [...WEST, ...EAST]), ...read('Rue des Francs Bourgeois', [...NORTH, ...SOUTH])];
+/** the covered market of the Blancs-Manteaux, 48 Rue Vieille-du-Temple: heard through its three arches. n points into the street */
+const hall = area?.buildings.find((q: any) => q.id === '750123180')?.fronts.find((e: Edge) => e.street === 'Rue Vieille du Temple' && e.len > 12);
+export const MARKET = hall ? { x: (hall.a[0] + hall.b[0]) / 2, z: (hall.a[1] + hall.b[1]) / 2, n: hall.n as number[] } : null;
+/** middle of each street, how much of the town's hum is left in it, and of the murmur of many people */
+export const LINES: { name: string; hum: number; talk: number; line: number[][] }[] = [
+  { name: 'rosiers', hum: .35, talk: .38, line: [[-608.2, -370.1], [-678.5, -426.9], [-698.5, -442.7], [-717.8, -455.9], [-733.9, -471.6], [-752.2, -489.5], [-780.4, -508.3], [-792.1, -514.4], [-814.8, -529.6], [-822.5, -533.7]] },
+  { name: 'pavee', hum: .5, talk: .4, line: [[-656, -272], [-653, -288], [-650, -294], [-642, -312], [-624, -346], [-614, -362]] },
+  { name: 'temple', hum: .72, talk: .75, line: [[-917, -354.1], [-898.8, -393.5], [-861, -463.1], [-843, -495.4], [-822.5, -533.7], [-808.4, -554.8], [-800.9, -563.9], [-781, -585.9], [-757.2, -615.9], [-743.8, -632.3], [-714.4, -660.7]] },
+  { name: 'francs', hum: .6, talk: .55, line: [[-855.8, -737.4], [-786.2, -659], [-753.1, -621.2], [-739.8, -603.9], [-715.1, -584.3], [-711.2, -579.7], [-611.6, -505.6], [-537, -457.9], [-459.5, -419.3], [-356, -372.2], [-341.2, -363.3]] },
+];
+export const off = (line: number[][], x: number, z: number) => { let b = 1e9; for (let i = 1; i < line.length; i++) { const [ax, az] = line[i - 1], ux = line[i][0] - ax, uz = line[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz))); b = Math.min(b, Math.hypot(x - ax - ux * t, z - az - uz * t)); } return b; };

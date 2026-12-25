@@ -1,0 +1,7 @@
+[
+ { "item": "Emprise bâtie Paris; plots, blocks, pavements, water and roads", "author": "Apur (Atelier parisien d'urbanisme)", "licence": "ODbL 1.0", "url": "https://opendata.apur.org", "use": "building outlines, periods, heights and ground in data/ and public/world, changed to 1896; the changed data stays under ODbL" },
+ { "item": "Les arbres", "author": "Ville de Paris", "licence": "ODbL 1.0", "url": "https://opendata.paris.fr/explore/dataset/les-arbres/", "use": "places of trees" },
+ { "item": "OpenStreetMap", "author": "OpenStreetMap contributors", "licence": "ODbL 1.0", "url": "https://www.openstreetmap.org/copyright", "use": "street lines, spelling of names, places of monuments" },
+ { "item": "Photographies aériennes 1950-1965; carte d'état-major 1901 and 1906 sheet", "author": "IGN", "licence": "Licence Ouverte 2.0 (photographs); old maps consulted only", "url": "https://geoservices.ign.fr", "use": "checking and tracing lost buildings; no picture is shipped" },
+ { "item": "Atlas Vasserot (1810-1836), joined sheets", "author": "Philibert Vasserot; Archives de Paris, joined by Apur", "licence": "original in the public domain; consulted only", "url": "https://opendata.apur.org", "use": "tracing lost blocks and streets; no picture is shipped" }
+]

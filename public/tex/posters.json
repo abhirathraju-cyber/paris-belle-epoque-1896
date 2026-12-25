@@ -1,0 +1,327 @@
+{
+"size": [
+4096,
+2048
+],
+"posters": {
+"steinlen_lait": {
+"x": 0.000977,
+"y": 0.345215,
+"w": 0.119629,
+"h": 0.332031,
+"wm": 0.981,
+"hm": 1.36,
+"title": "Lait pur stérilisé de la Vingeanne",
+"artist": "Théophile-Alexandre Steinlen",
+"year": 1894
+},
+"steinlen_chat_noir": {
+"x": 0.000977,
+"y": 0.001953,
+"w": 0.120117,
+"h": 0.339355,
+"wm": 0.984,
+"hm": 1.39,
+"title": "Tournée du Chat Noir de Rodolphe Salis",
+"artist": "Théophile-Alexandre Steinlen",
+"year": 1896
+},
+"steinlen_bodiniere": {
+"x": 0.744873,
+"y": 0.175781,
+"w": 0.097656,
+"h": 0.146484,
+"wm": 0.801,
+"hm": 0.6,
+"title": "À la Bodinière, exposition T.-A. Steinlen",
+"artist": "Théophile-Alexandre Steinlen",
+"year": 1894
+},
+"lautrec_divan": {
+"x": 0.651367,
+"y": 0.568848,
+"w": 0.072754,
+"h": 0.195312,
+"wm": 0.595,
+"hm": 0.8,
+"title": "Divan Japonais",
+"artist": "Henri de Toulouse-Lautrec",
+"year": 1893
+},
+"lautrec_jane_avril": {
+"x": 0.122559,
+"y": 0.345215,
+"w": 0.116211,
+"h": 0.302734,
+"wm": 0.953,
+"hm": 1.24,
+"title": "Jane Avril, Jardin de Paris",
+"artist": "Henri de Toulouse-Lautrec",
+"year": 1893
+},
+"lautrec_mirliton": {
+"x": 0.651367,
+"y": 0.768066,
+"w": 0.072266,
+"h": 0.195312,
+"wm": 0.591,
+"hm": 0.8,
+"title": "Bruant au Mirliton",
+"artist": "Henri de Toulouse-Lautrec",
+"year": 1893
+},
+"lautrec_revue_blanche": {
+"x": 0.118408,
+"y": 0.681152,
+"w": 0.11084,
+"h": 0.305176,
+"wm": 0.907,
+"hm": 1.25,
+"title": "La Revue blanche",
+"artist": "Henri de Toulouse-Lautrec",
+"year": 1895
+},
+"cheret_palais_glace": {
+"x": 0.123047,
+"y": 0.001953,
+"w": 0.104248,
+"h": 0.302734,
+"wm": 0.854,
+"hm": 1.24,
+"title": "Palais de Glace, Champs-Élysées",
+"artist": "Jules Chéret",
+"year": 1893
+},
+"cheret_lidia": {
+"x": 0.229248,
+"y": 0.001953,
+"w": 0.103027,
+"h": 0.302734,
+"wm": 0.843,
+"hm": 1.24,
+"title": "Alcazar d’Été, Lidia",
+"artist": "Jules Chéret",
+"year": 1895
+},
+"cheret_aureole": {
+"x": 0.231201,
+"y": 0.651855,
+"w": 0.103516,
+"h": 0.302734,
+"wm": 0.849,
+"hm": 1.24,
+"title": "L’Auréole du Midi",
+"artist": "Jules Chéret",
+"year": 1893
+},
+"cheret_geraudel": {
+"x": 0.240723,
+"y": 0.308594,
+"w": 0.116943,
+"h": 0.302734,
+"wm": 0.958,
+"hm": 1.24,
+"title": "Pastilles Géraudel",
+"artist": "Jules Chéret",
+"year": 1893
+},
+"cheret_jeannette": {
+"x": 0.334229,
+"y": 0.001953,
+"w": 0.10791,
+"h": 0.302734,
+"wm": 0.883,
+"hm": 1.24,
+"title": "Savon de Jeannette",
+"artist": "Jules Chéret",
+"year": 1893
+},
+"cheret_radical": {
+"x": 0.33667,
+"y": 0.615234,
+"w": 0.105225,
+"h": 0.302734,
+"wm": 0.862,
+"hm": 1.24,
+"title": "Le Radical, Madame Sans-Gêne",
+"artist": "Jules Chéret",
+"year": 1894
+},
+"defeure_cent": {
+"x": 0.726074,
+"y": 0.416504,
+"w": 0.050293,
+"h": 0.151367,
+"wm": 0.413,
+"hm": 0.62,
+"title": "Salon des Cent, 5e exposition",
+"artist": "Georges de Feure",
+"year": 1894
+},
+"meunier_bullier": {
+"x": 0.359619,
+"y": 0.308594,
+"w": 0.105957,
+"h": 0.302734,
+"wm": 0.869,
+"hm": 1.24,
+"title": "Bullier",
+"artist": "Georges Meunier",
+"year": 1894
+},
+"meunier_royan": {
+"x": 0.444092,
+"y": 0.001953,
+"w": 0.096924,
+"h": 0.302734,
+"wm": 0.794,
+"hm": 1.24,
+"title": "Chemins de fer de l’État, Paris-Royan",
+"artist": "Georges Meunier",
+"year": 1895
+},
+"gray_salon_cycle": {
+"x": 0.443848,
+"y": 0.615234,
+"w": 0.108398,
+"h": 0.302734,
+"wm": 0.888,
+"hm": 1.24,
+"title": "Salon du cycle",
+"artist": "Henri Gray",
+"year": 1894
+},
+"baylac_hallot": {
+"x": 0.467529,
+"y": 0.308594,
+"w": 0.117188,
+"h": 0.302734,
+"wm": 0.959,
+"hm": 1.24,
+"title": "Cycles gros tubes Hallot",
+"artist": "Lucien Baylac",
+"year": 1894
+},
+"fraipont_ouest": {
+"x": 0.554199,
+"y": 0.615234,
+"w": 0.095215,
+"h": 0.256348,
+"wm": 0.78,
+"hm": 1.05,
+"title": "Chemins de fer de l’Ouest et de Brighton",
+"artist": "Gustave Fraipont",
+"year": 1895
+},
+"tauzin_bretagne": {
+"x": 0.58667,
+"y": 0.308594,
+"w": 0.088379,
+"h": 0.256348,
+"wm": 0.723,
+"hm": 1.05,
+"title": "Chemin de fer d’Orléans, plages de Bretagne",
+"artist": "Louis Tauzin",
+"year": 1895
+},
+"galice_fleurs": {
+"x": 0.542969,
+"y": 0.001953,
+"w": 0.11084,
+"h": 0.302734,
+"wm": 0.908,
+"hm": 1.24,
+"title": "Bois de Boulogne, Fête des fleurs",
+"artist": "Louis Galice",
+"year": 1895
+},
+"concert_epoque": {
+"x": 0.000977,
+"y": 0.681152,
+"w": 0.115479,
+"h": 0.310059,
+"wm": 0.946,
+"hm": 1.27,
+"title": "Grand Concert de l’Époque, 10 boulevard Beaumarchais",
+"artist": "Unknown (Paris Musées)",
+"year": 1893
+},
+"notice_defense": {
+"x": 0.33667,
+"y": 0.921875,
+"w": 0.048828,
+"h": 0.050781,
+"wm": 0.5,
+"hm": 0.26,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_theatre": {
+"x": 0.655762,
+"y": 0.001953,
+"w": 0.080566,
+"h": 0.230957,
+"wm": 0.6,
+"hm": 0.86,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_vente": {
+"x": 0.677002,
+"y": 0.236816,
+"w": 0.065918,
+"h": 0.175781,
+"wm": 0.6,
+"hm": 0.8,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_bal": {
+"x": 0.738281,
+"y": 0.001953,
+"w": 0.064453,
+"h": 0.169922,
+"wm": 0.62,
+"hm": 0.82,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_logement": {
+"x": 0.677002,
+"y": 0.416504,
+"w": 0.046143,
+"h": 0.070312,
+"wm": 0.42,
+"hm": 0.32,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_concert": {
+"x": 0.725586,
+"y": 0.768066,
+"w": 0.065918,
+"h": 0.18457,
+"wm": 0.6,
+"hm": 0.84,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+},
+"notice_course": {
+"x": 0.726074,
+"y": 0.571777,
+"w": 0.064453,
+"h": 0.149414,
+"wm": 0.62,
+"hm": 0.72,
+"title": "Invented notice",
+"artist": "",
+"year": 1896
+}
+}
+}

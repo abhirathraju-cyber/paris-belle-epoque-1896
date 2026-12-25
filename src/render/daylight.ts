@@ -1,0 +1,25 @@
+// @ts-nocheck
+/**
+ * Bounced light through the day without baking in play: the probe grids are baked once at set hours (tools/light.mjs), kept as small files, and mixed between the two nearest hours.
+ * A file holds, for every grid in turn, the first three of the seven packed volumes (light from all round and its direction) as half floats; finer directions are left at nothing.
+ */
+import { DataUtils } from 'three/webgpu';
+/** the light changes fastest at dawn and dusk */ export const HOURS = [1, 3, 3.8, 4.4, 5.2, 6.5, 8.5, 11, 13.5, 16, 17.8, 18.9, 19.5, 19.9, 20.4, 21, 22.5]; export const WET = [6.5, 13.5, 18.9, 20.4, 22.5]; const KEEP = 3, PAD = 1;
+const half = new Float32Array(65536); for (let i = 0; i < 65536; i++) half[i] = DataUtils.fromHalfFloat(i); const toHalf = DataUtils.toHalfFloat;
+export const nameOf = (h, wet) => `${wet ? 'w' : 'd'}${Math.round(h * 100)}`;
+/** read the live grids, one after another */
+export async function read(renderer, grids) { const out = []; for (const g of grids) { const rt = g._renderTarget, r = g.resolution; for (let z = 0; z < KEEP * (r.z + 2 * PAD); z++) { const n = z % (r.z + 2); if (n === 0 || n === r.z + 1) continue; out.push(new Uint16Array((await renderer.readRenderTargetPixelsAsync(rt, 0, 0, r.x, r.y, 0, z)).buffer)); } } const n = out.reduce((s, a) => s + a.length, 0), all = new Uint16Array(n); let k = 0; for (const a of out) { all.set(a, k); k += a.length; } return all; }
+/** the lowest layer of every grid from the second reading, all else from the first */
+export const lowest = (u, v, grids) => { let at = 0; for (const g of grids) { const { x, y, z } = g.resolution; for (let s = 0; s < KEEP * z; s++) { const i = at + s * x * y * 4; u.set(v.subarray(i, i + x * 4), i); } at += x * y * z * 4 * KEEP; } return u; };
+export function daylight(renderer, grids, base = '/light/') {
+  const files = new Map(), size = grids.reduce((s, g) => s + g.resolution.x * g.resolution.y * g.resolution.z * 4 * KEEP, 0), now = new Uint16Array(size); let want = '', have = '', table = null;
+  const index = fetch(base + 'index.json').then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : null).catch(() => null).then(i => (table = i && i.size === size ? i : null));
+  const get = k => { let f = files.get(k); if (!f) files.set(k, f = { data: null, done: fetch(`${base}${k}.${table.v}.bin`).then(r => r.arrayBuffer()).then(async b => { const h = new Uint8Array(b, 0, 2); if (h[0] === 31 && h[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); /* low bytes, then high bytes */ const u = new Uint8Array(b), n = size, a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = half[u[i] | u[n + i] << 8]; f.data = a; }) }); return f; };
+  const near = (t, wet) => { const L = wet ? WET : HOURS, n = L.length; let i = L.findIndex(h => h > t); if (i < 0) i = n; const a = L[(i + n - 1) % n], b = L[i % n], span = (b - a + 24) % 24, k = ((t - a + 24) % 24) / span; return [nameOf(a, wet), nameOf(b, wet), k, nameOf(L[(i + 1) % n], wet)]; };
+  const send = () => { const d = renderer.backend.device; let at = 0; for (const g of grids) { const { x, y, z } = g.resolution, tex = renderer.backend.get(g.texture).texture, one = x * y * 4; for (let v = 0; v < 7; v++) for (let q = 0; q < z; q++) { if (v >= KEEP) continue; const src = now.subarray(at + (v * z + q) * one, at + (v * z + q + 1) * one), put = s => d.queue.writeTexture({ texture: tex, origin: [0, 0, v * (z + 2) + s] }, src, { bytesPerRow: x * 8, rowsPerImage: y }, [x, y, 1]); put(q + 1); if (q === 0) put(0); if (q === z - 1) put(z + 1); } at += one * z * KEEP; } };
+  const wipe = () => { const d = renderer.backend.device; for (const g of grids) { const { x, y, z } = g.resolution; d.queue.writeTexture({ texture: renderer.backend.get(g.texture).texture, origin: [0, 0, KEEP * (z + 2)] }, new Uint16Array(x * y * 4 * (7 - KEEP) * (z + 2)), { bytesPerRow: x * 8, rowsPerImage: y }, [x, y, (7 - KEEP) * (z + 2)]); } };
+  let wiped = false;
+  return { size, get ok() { return !!table; }, /** the files for this hour are here, nothing sent yet */ async ready(t, wet) { await index; if (!table) return false; const [a, b] = near(t, wet); await Promise.all([get(a).done, get(b).done]); return true; },
+    /** another grid's light lies in the texture now */ forget() { have = ''; }, /** let go of the files read so far */ rest() { files.clear(); have = ''; }, /** light for this hour; resolves when it is in place. false: nothing baked for these grids */
+    async set(t, wet) { await index; if (!table) return false; const [a, b, k, next] = near(t, wet), key = `${a}${b}${k.toFixed(3)}`; want = key; if (have === key) return true; const A = get(a), B = get(b); if (!A.data || !B.data) await Promise.all([A.done, B.done]); get(next); if (want !== key) return true; const p = A.data, q = B.data; for (let i = 0; i < size; i++) now[i] = toHalf(p[i] + (q[i] - p[i]) * k); if (!wiped) { for (const g of grids) if (!renderer.backend.get(g.texture).texture) renderer.initTexture(g.texture); wipe(); wiped = true; } send(); have = key; return true; } };
+}
